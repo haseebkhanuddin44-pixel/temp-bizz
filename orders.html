@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Bizzhuss</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shop.html?category=fashion">Fashion</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=home">Home & Living</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=beauty">Beauty</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=sports">Sports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="shop.html">View All Categories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html">Help Center</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Search Bar -->
+                <form class="d-flex mx-3 flex-grow-1" style="max-width: 400px;">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Search orders...">
+                        <button class="btn btn-orange" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- User Actions -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Sell Button -->
+                    <a href="vendor-register.html" class="btn btn-outline-orange btn-sm me-3 d-none d-lg-inline-block">
+                        <i class="fas fa-store me-1"></i>Sell on Bizzhuss
+                    </a>
+                    
+                    <!-- Action Icons -->
+                    <div class="action-icons d-flex align-items-center me-3">
+                        <!-- Wishlist -->
+                        <a href="wishlist.html" class="nav-icon position-relative me-3" title="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="icon-badge" id="wishlistCount">3</span>
+                        </a>
+                        
+                        <!-- Cart -->
+                        <a href="cart.html" class="nav-icon position-relative me-3" title="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="icon-badge" id="cartCount">2</span>
+                        </a>
+                        
+                        <!-- Notifications -->
+                        <div class="dropdown me-3">
+                            <a href="#" class="nav-icon position-relative" data-bs-toggle="dropdown" title="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="icon-badge" id="notificationCount">2</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                                <h6 class="dropdown-header">Notifications</h6>
+                                <div class="dropdown-item-text">
+                                    <div class="d-flex align-items-start">
+                                        <div class="notification-icon bg-success me-2">
+                                            <i class="fas fa-truck"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold small">Order Shipped</div>
+                                            <div class="text-muted small">Your order #BH-2024-003 is on the way</div>
+                                            <div class="text-muted small">1 hour ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="dropdown-divider">
+                                <a class="dropdown-item text-center small" href="#">View all notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline ms-2">John Doe</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li><h6 class="dropdown-header">Welcome, John!</h6></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item active" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="fas fa-heart me-2"></i>My Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Orders Section -->
+    <section class="orders-section py-5 bg-light">
+        <div class="container">
+            <!-- Header -->
+            <div class="row mb-4" data-aos="fade-up">
+                <div class="col-md-8">
+                    <h2 class="fw-bold text-orange">My Orders</h2>
+                    <p class="text-muted">Track and manage your orders</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a href="shop.html" class="btn btn-orange">
+                        <i class="fas fa-shopping-bag me-2"></i>Continue Shopping
+                    </a>
+                </div>
+            </div>
+
+            <!-- Order Statistics -->
+            <div class="row g-4 mb-5" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card bg-white rounded shadow-sm p-4 text-center">
+                        <div class="stat-icon mb-3">
+                            <i class="fas fa-box text-primary fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-1">24</h4>
+                        <p class="text-muted small mb-0">Total Orders</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card bg-white rounded shadow-sm p-4 text-center">
+                        <div class="stat-icon mb-3">
+                            <i class="fas fa-truck text-warning fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-1">3</h4>
+                        <p class="text-muted small mb-0">In Transit</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card bg-white rounded shadow-sm p-4 text-center">
+                        <div class="stat-icon mb-3">
+                            <i class="fas fa-check-circle text-success fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-1">18</h4>
+                        <p class="text-muted small mb-0">Delivered</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card bg-white rounded shadow-sm p-4 text-center">
+                        <div class="stat-icon mb-3">
+                            <i class="fas fa-undo text-info fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-1">2</h4>
+                        <p class="text-muted small mb-0">Returns</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters and Search -->
+            <div class="row mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-lg-8 col-md-6">
+                    <div class="order-filters d-flex flex-wrap gap-2">
+                        <button class="btn btn-orange active" data-filter="all">All Orders</button>
+                        <button class="btn btn-outline-orange" data-filter="pending">Pending</button>
+                        <button class="btn btn-outline-orange" data-filter="processing">Processing</button>
+                        <button class="btn btn-outline-orange" data-filter="shipped">Shipped</button>
+                        <button class="btn btn-outline-orange" data-filter="delivered">Delivered</button>
+                        <button class="btn btn-outline-orange" data-filter="cancelled">Cancelled</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search orders..." id="orderSearch">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders List -->
+            <div class="orders-container" data-aos="fade-up" data-aos-delay="300">
+                <!-- Order 1 - Delivered -->
+                <div class="order-card bg-white rounded shadow-sm mb-4 p-4" data-status="delivered">
+                    <div class="order-header d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">Order #BH-2024-001</h5>
+                            <p class="text-muted small mb-0">Placed on January 15, 2024</p>
+                        </div>
+                        <span class="badge bg-success fs-6">Delivered</span>
+                    </div>
+                    
+                    <div class="order-items mb-3">
+                        <div class="row g-3">
+                            <div class="col-md-2">
+                                <img src="https://via.placeholder.com/100x100" alt="Product" class="img-fluid rounded">
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="mb-1">Wireless Bluetooth Headphones</h6>
+                                <p class="text-muted small mb-1">Color: Black, Size: One Size</p>
+                                <p class="mb-0">Quantity: 1 × $49.99</p>
+                            </div>
+                            <div class="col-md-2">
+                                <img src="https://via.placeholder.com/100x100" alt="Product" class="img-fluid rounded">
+                            </div>
+                            <div class="col-md-2">
+                                <h6 class="mb-1">Phone Case</h6>
+                                <p class="text-muted small mb-1">Color: Blue</p>
+                                <p class="mb-0">Qty: 1 × $19.99</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-summary d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="mb-1"><strong>Total: $89.98</strong></p>
+                            <p class="text-muted small mb-0">Delivered on January 18, 2024</p>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-outline-orange btn-sm me-2" onclick="viewOrderDetails('BH-2024-001')">
+                                <i class="fas fa-eye me-1"></i>View Details
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm me-2">
+                                <i class="fas fa-download me-1"></i>Invoice
+                            </button>
+                            <button class="btn btn-outline-info btn-sm">
+                                <i class="fas fa-star me-1"></i>Rate Items
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order 2 - Shipped -->
+                <div class="order-card bg-white rounded shadow-sm mb-4 p-4" data-status="shipped">
+                    <div class="order-header d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">Order #BH-2024-002</h5>
+                            <p class="text-muted small mb-0">Placed on January 20, 2024</p>
+                        </div>
+                        <span class="badge bg-warning fs-6">Shipped</span>
+                    </div>
+                    
+                    <div class="order-items mb-3">
+                        <div class="row g-3">
+                            <div class="col-md-2">
+                                <img src="https://via.placeholder.com/100x100" alt="Product" class="img-fluid rounded">
+                            </div>
+                            <div class="col-md-10">
+                                <h6 class="mb-1">Laptop Stand Adjustable</h6>
+                                <p class="text-muted small mb-1">Color: Silver, Material: Aluminum</p>
+                                <p class="mb-0">Quantity: 1 × $45.99</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tracking Information -->
+                    <div class="tracking-info bg-light rounded p-3 mb-3">
+                        <h6 class="mb-2"><i class="fas fa-shipping-fast me-2 text-orange"></i>Tracking Information</h6>
+                        <p class="mb-1"><strong>Tracking Number:</strong> TRK123456789</p>
+                        <p class="mb-1 text-muted small">Shipped via FedEx • Expected delivery: January 23, 2024</p>
+                        <div class="tracking-progress mt-3">
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-orange" style="width: 75%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2">
+                                <small class="text-success">✓ Shipped</small>
+                                <small class="text-success">✓ In Transit</small>
+                                <small class="text-muted">Out for Delivery</small>
+                                <small class="text-muted">Delivered</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-summary d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="mb-1"><strong>Total: $45.99</strong></p>
+                            <p class="text-muted small mb-0">Expected delivery: January 23, 2024</p>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-outline-orange btn-sm me-2" onclick="viewOrderDetails('BH-2024-002')">
+                                <i class="fas fa-eye me-1"></i>View Details
+                            </button>
+                            <button class="btn btn-orange btn-sm">
+                                <i class="fas fa-truck me-1"></i>Track Package
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order 3 - Processing -->
+                <div class="order-card bg-white rounded shadow-sm mb-4 p-4" data-status="processing">
+                    <div class="order-header d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">Order #BH-2024-003</h5>
+                            <p class="text-muted small mb-0">Placed on January 22, 2024</p>
+                        </div>
+                        <span class="badge bg-info fs-6">Processing</span>
+                    </div>
+                    
+                    <div class="order-items mb-3">
+                        <div class="row g-3">
+                            <div class="col-md-2">
+                                <img src="https://via.placeholder.com/100x100" alt="Product" class="img-fluid rounded">
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="mb-1">Gaming Mechanical Keyboard</h6>
+                                <p class="text-muted small mb-1">Switch: Blue, Backlight: RGB</p>
+                                <p class="mb-0">Quantity: 1 × $129.99</p>
+                            </div>
+                            <div class="col-md-2">
+                                <img src="https://via.placeholder.com/100x100" alt="Product" class="img-fluid rounded">
+                            </div>
+                            <div class="col-md-2">
+                                <h6 class="mb-1">Gaming Mouse</h6>
+                                <p class="text-muted small mb-1">DPI: 16000</p>
+                                <p class="mb-0">Qty: 1 × $59.99</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-summary d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="mb-1"><strong>Total: $189.98</strong></p>
+                            <p class="text-muted small mb-0">Being prepared for shipment</p>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-outline-orange btn-sm me-2" onclick="viewOrderDetails('BH-2024-003')">
+                                <i class="fas fa-eye me-1"></i>View Details
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm">
+                                <i class="fas fa-times me-1"></i>Cancel Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order 4 - Cancelled -->
+                <div class="order-card bg-white rounded shadow-sm mb-4 p-4" data-status="cancelled">
+                    <div class="order-header d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">Order #BH-2024-004</h5>
+                            <p class="text-muted small mb-0">Placed on January 10, 2024</p>
+                        </div>
+                        <span class="badge bg-danger fs-6">Cancelled</span>
+                    </div>
+                    
+                    <div class="order-items mb-3">
+                        <div class="row g-3">
+                            <div class="col-md-2">
+                                <img src="https://via.placeholder.com/100x100" alt="Product" class="img-fluid rounded opacity-50">
+                            </div>
+                            <div class="col-md-10">
+                                <h6 class="mb-1 text-muted">Smartwatch Fitness Tracker</h6>
+                                <p class="text-muted small mb-1">Color: Black, Size: 42mm</p>
+                                <p class="mb-0 text-muted">Quantity: 1 × $199.99</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-summary d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="mb-1"><strong class="text-muted">Total: $199.99</strong></p>
+                            <p class="text-danger small mb-0">Cancelled on January 11, 2024</p>
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn btn-outline-orange btn-sm me-2" onclick="viewOrderDetails('BH-2024-004')">
+                                <i class="fas fa-eye me-1"></i>View Details
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm">
+                                <i class="fas fa-redo me-1"></i>Reorder
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-4" data-aos="fade-up">
+                <button class="btn btn-outline-orange" id="loadMore">
+                    <i class="fas fa-plus me-2"></i>Load More Orders
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Details Modal -->
+    <div class="modal fade" id="orderDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Order Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="orderDetailsContent">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-outline-orange">Download Invoice</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+                    </h5>
+                    <p class="text-muted">Your premier online marketplace connecting buyers and sellers worldwide.</p>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Account</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="profile.html">My Profile</a></li>
+                        <li><a href="orders.html">My Orders</a></li>
+                        <li><a href="wishlist.html">My Wishlist</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Support</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="help.html#shipping">Shipping Info</a></li>
+                        <li><a href="help.html#returns">Returns</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact</h6>
+                    <div class="contact-info text-muted small">
+                        <p><i class="fas fa-envelope me-2"></i>support@bizzhuss.com</p>
+                        <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="small text-muted mb-0">&copy; 2024 Bizzhuss. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                easing: 'ease-in-out'
+            });
+
+            // Order filtering
+            const filterBtns = document.querySelectorAll('[data-filter]');
+            const orderCards = document.querySelectorAll('.order-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterBtns.forEach(b => b.classList.remove('active', 'btn-orange'));
+                    filterBtns.forEach(b => b.classList.add('btn-outline-orange'));
+                    this.classList.remove('btn-outline-orange');
+                    this.classList.add('btn-orange', 'active');
+                    
+                    // Filter orders
+                    orderCards.forEach(card => {
+                        const status = card.getAttribute('data-status');
+                        if (filter === 'all' || status === filter) {
+                            card.style.display = 'block';
+                            card.style.animation = 'fadeIn 0.5s ease-in';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Order search
+            const orderSearch = document.getElementById('orderSearch');
+            orderSearch.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                orderCards.forEach(card => {
+                    const orderNumber = card.querySelector('h5').textContent.toLowerCase();
+                    const orderItems = card.querySelector('.order-items').textContent.toLowerCase();
+                    
+                    if (orderNumber.includes(searchTerm) || orderItems.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+
+            // View order details function
+            window.viewOrderDetails = function(orderNumber) {
+                const modal = new bootstrap.Modal(document.getElementById('orderDetailsModal'));
+                const modalContent = document.getElementById('orderDetailsContent');
+                
+                // Sample order details (in real app, would fetch from server)
+                const orderDetails = {
+                    'BH-2024-001': {
+                        number: 'BH-2024-001',
+                        date: 'January 15, 2024',
+                        status: 'Delivered',
+                        statusColor: 'success',
+                        total: '$89.98',
+                        items: [
+                            { name: 'Wireless Bluetooth Headphones', price: '$49.99', qty: 1, image: 'https://via.placeholder.com/80x80' },
+                            { name: 'Phone Case', price: '$19.99', qty: 1, image: 'https://via.placeholder.com/80x80' }
+                        ],
+                        shipping: {
+                            address: '123 Main Street, Apt 4B\nNew York, NY 10001',
+                            method: 'Standard Shipping',
+                            cost: '$5.99'
+                        },
+                        payment: {
+                            method: 'Visa ending in 1234',
+                            subtotal: '$69.98',
+                            shipping: '$5.99',
+                            tax: '$5.99',
+                            total: '$81.96'
+                        }
+                    },
+                    'BH-2024-002': {
+                        number: 'BH-2024-002',
+                        date: 'January 20, 2024',
+                        status: 'Shipped',
+                        statusColor: 'warning',
+                        total: '$45.99',
+                        tracking: 'TRK123456789',
+                        items: [
+                            { name: 'Laptop Stand Adjustable', price: '$45.99', qty: 1, image: 'https://via.placeholder.com/80x80' }
+                        ],
+                        shipping: {
+                            address: '123 Main Street, Apt 4B\nNew York, NY 10001',
+                            method: 'Express Shipping',
+                            cost: '$9.99'
+                        },
+                        payment: {
+                            method: 'Visa ending in 1234',
+                            subtotal: '$45.99',
+                            shipping: '$9.99',
+                            tax: '$4.60',
+                            total: '$60.58'
+                        }
+                    }
+                };
+                
+                const order = orderDetails[orderNumber];
+                
+                if (order) {
+                    let trackingInfo = '';
+                    if (order.tracking) {
+                        trackingInfo = `
+                            <div class="alert alert-info">
+                                <strong>Tracking Number:</strong> ${order.tracking}<br>
+                                <strong>Carrier:</strong> FedEx<br>
+                                <strong>Expected Delivery:</strong> January 23, 2024
+                            </div>
+                        `;
+                    }
+                    
+                    modalContent.innerHTML = `
+                        <div class="order-details">
+                            <div class="order-info mb-4">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Order Information</h6>
+                                        <p><strong>Order #:</strong> ${order.number}</p>
+                                        <p><strong>Date:</strong> ${order.date}</p>
+                                        <p><strong>Status:</strong> <span class="badge bg-${order.statusColor}">${order.status}</span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Payment Method</h6>
+                                        <p>${order.payment.method}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            ${trackingInfo}
+                            
+                            <div class="order-items mb-4">
+                                <h6>Items Ordered</h6>
+                                ${order.items.map(item => `
+                                    <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                                        <img src="${item.image}" alt="${item.name}" class="me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">${item.name}</h6>
+                                            <p class="mb-0">Quantity: ${item.qty} × ${item.price}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Shipping Address</h6>
+                                    <p>${order.shipping.address.replace(/\n/g, '<br>')}</p>
+                                    <p><strong>Method:</strong> ${order.shipping.method}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Order Summary</h6>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Subtotal:</span>
+                                        <span>${order.payment.subtotal}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Shipping:</span>
+                                        <span>${order.payment.shipping}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Tax:</span>
+                                        <span>${order.payment.tax}</span>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between fw-bold">
+                                        <span>Total:</span>
+                                        <span>${order.payment.total}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    modal.show();
+                }
+            };
+
+            // Load more orders
+            document.getElementById('loadMore').addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Loading...';
+                
+                // Simulate loading
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-plus me-2"></i>Load More Orders';
+                    showAlert('info', 'No more orders to load.');
+                }, 1500);
+            });
+
+            // Alert function
+            function showAlert(type, message) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+                alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+                alertDiv.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.remove();
+                    }
+                }, 5000);
+            }
+
+            // Make showAlert global
+            window.showAlert = showAlert;
+        });
+    </script>
+
+    <style>
+        .stat-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .order-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+        
+        .order-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .order-filters .btn {
+            margin-bottom: 0.5rem;
+        }
+        
+        .tracking-progress .progress {
+            background-color: #e9ecef;
+        }
+        
+        .tracking-info {
+            border-left: 4px solid var(--primary-orange);
+        }
+        
+        .order-actions .btn {
+            margin-bottom: 0.25rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .badge {
+            font-size: 0.75rem;
+        }
+        
+        .order-items img {
+            border: 1px solid #e9ecef;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .order-actions {
+                text-align: center;
+                margin-top: 1rem;
+            }
+            
+            .order-actions .btn {
+                margin-bottom: 0.5rem;
+                width: 100%;
+            }
+            
+            .order-summary {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .order-filters {
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-orange);
+        }
+    </style>
+</body>
+</html>

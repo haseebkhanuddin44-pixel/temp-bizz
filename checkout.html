@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Bizzhuss</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shop.html?category=fashion">Fashion</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=home">Home & Living</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=beauty">Beauty</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=sports">Sports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="shop.html">View All Categories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html">Help Center</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Search Bar -->
+                <form class="d-flex mx-3 flex-grow-1" style="max-width: 400px;">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Search products...">
+                        <button class="btn btn-orange" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- User Actions -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Sell Button -->
+                    <a href="vendor-register.html" class="btn btn-outline-orange btn-sm me-3 d-none d-lg-inline-block">
+                        <i class="fas fa-store me-1"></i>Sell on Bizzhuss
+                    </a>
+                    
+                    <!-- Action Icons -->
+                    <div class="action-icons d-flex align-items-center me-3">
+                        <!-- Wishlist -->
+                        <a href="wishlist.html" class="nav-icon position-relative me-3" title="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="icon-badge" id="wishlistCount">5</span>
+                        </a>
+                        
+                        <!-- Cart -->
+                        <a href="cart.html" class="nav-icon position-relative me-3" title="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="icon-badge" id="cartCount">3</span>
+                        </a>
+                        
+                        <!-- Notifications -->
+                        <div class="dropdown me-3">
+                            <a href="#" class="nav-icon position-relative" data-bs-toggle="dropdown" title="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="icon-badge" id="notificationCount">1</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                                <h6 class="dropdown-header">Notifications</h6>
+                                <div class="dropdown-item-text">
+                                    <div class="d-flex align-items-start">
+                                        <div class="notification-icon bg-info me-2">
+                                            <i class="fas fa-tag"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold small">Checkout Reminder</div>
+                                            <div class="text-muted small">Complete your purchase to secure your items</div>
+                                            <div class="text-muted small">Just now</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="dropdown-divider">
+                                <a class="dropdown-item text-center small" href="#">View all notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline ms-2">John Doe</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li><h6 class="dropdown-header">Welcome, John!</h6></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="fas fa-heart me-2"></i>My Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="bg-light py-3">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="cart.html">Cart</a></li>
+                <li class="breadcrumb-item active">Checkout</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Checkout Progress -->
+    <section class="checkout-progress py-4 bg-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="progress-steps" data-aos="fade-up">
+                        <div class="step active">
+                            <div class="step-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <span>Cart</span>
+                        </div>
+                        <div class="step-line active"></div>
+                        <div class="step active">
+                            <div class="step-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <span>Checkout</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step">
+                            <div class="step-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <span>Complete</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <section class="checkout-content py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Checkout Form -->
+                <div class="col-lg-8">
+                    <div class="checkout-form" data-aos="fade-right">
+                        <!-- Shipping Address -->
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-shipping-fast me-2 text-orange"></i>
+                                    Shipping Address
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="checkoutForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="firstName" class="form-label">First Name *</label>
+                                            <input type="text" class="form-control" id="firstName" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="lastName" class="form-label">Last Name *</label>
+                                            <input type="text" class="form-control" id="lastName" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="email" class="form-label">Email Address *</label>
+                                            <input type="email" class="form-control" id="email" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="phone" class="form-label">Phone Number *</label>
+                                            <input type="tel" class="form-control" id="phone" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="address" class="form-label">Street Address *</label>
+                                            <input type="text" class="form-control" id="address" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="city" class="form-label">City *</label>
+                                            <input type="text" class="form-control" id="city" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="state" class="form-label">State *</label>
+                                            <select class="form-select" id="state" required>
+                                                <option value="">Choose...</option>
+                                                <option value="AL">Alabama</option>
+                                                <option value="CA">California</option>
+                                                <option value="FL">Florida</option>
+                                                <option value="NY">New York</option>
+                                                <option value="TX">Texas</option>
+                                                <!-- Add more states as needed -->
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="zip" class="form-label">ZIP Code *</label>
+                                            <input type="text" class="form-control" id="zip" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-check mt-3">
+                                        <input class="form-check-input" type="checkbox" id="sameAsBilling">
+                                        <label class="form-check-label" for="sameAsBilling">
+                                            Use this address for billing
+                                        </label>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-credit-card me-2 text-orange"></i>
+                                    Payment Method
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="payment-methods">
+                                    <!-- Credit Card -->
+                                    <div class="form-check payment-option mb-3">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" value="credit" checked>
+                                        <label class="form-check-label payment-label" for="creditCard">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-credit-card me-2"></i>
+                                                <span class="me-3">Credit/Debit Card</span>
+                                                <div class="card-icons">
+                                                    <i class="fab fa-cc-visa"></i>
+                                                    <i class="fab fa-cc-mastercard"></i>
+                                                    <i class="fab fa-cc-amex"></i>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    
+                                    <!-- PayPal -->
+                                    <div class="form-check payment-option mb-3">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="paypal" value="paypal">
+                                        <label class="form-check-label payment-label" for="paypal">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fab fa-paypal me-2"></i>
+                                                <span>PayPal</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    
+                                    <!-- Apple Pay -->
+                                    <div class="form-check payment-option mb-3">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="applepay" value="applepay">
+                                        <label class="form-check-label payment-label" for="applepay">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fab fa-apple-pay me-2"></i>
+                                                <span>Apple Pay</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Credit Card Details -->
+                                <div id="creditCardDetails" class="payment-details mt-4">
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label for="cardNumber" class="form-label">Card Number *</label>
+                                            <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="expiryDate" class="form-label">Expiry Date *</label>
+                                            <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="cvv" class="form-label">CVV *</label>
+                                            <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="4">
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="cardName" class="form-label">Name on Card *</label>
+                                            <input type="text" class="form-control" id="cardName" placeholder="John Doe">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Special Instructions -->
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-comments me-2 text-orange"></i>
+                                    Special Instructions
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="orderNotes" class="form-label">Order Notes (Optional)</label>
+                                    <textarea class="form-control" id="orderNotes" rows="3" placeholder="Any special instructions for delivery..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="order-summary sticky-top" data-aos="fade-left">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-orange text-white">
+                                <h5 class="mb-0">Order Summary</h5>
+                            </div>
+                            <div class="card-body">
+                                <!-- Order Items -->
+                                <div class="order-items">
+                                    <div class="order-item d-flex mb-3 pb-3 border-bottom">
+                                        <img src="https://via.placeholder.com/60x60" alt="Product" class="rounded me-3">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">Wireless Bluetooth Headphones</h6>
+                                            <small class="text-muted">Color: Black</small>
+                                            <div class="d-flex justify-content-between mt-1">
+                                                <span class="text-muted">Qty: 1</span>
+                                                <span class="fw-bold">$89.99</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="order-item d-flex mb-3 pb-3 border-bottom">
+                                        <img src="https://via.placeholder.com/60x60" alt="Product" class="rounded me-3">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">Smart Watch Series 5</h6>
+                                            <small class="text-muted">Size: 42mm</small>
+                                            <div class="d-flex justify-content-between mt-1">
+                                                <span class="text-muted">Qty: 1</span>
+                                                <span class="fw-bold">$299.99</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="order-item d-flex mb-3">
+                                        <img src="https://via.placeholder.com/60x60" alt="Product" class="rounded me-3">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">Running Shoes</h6>
+                                            <small class="text-muted">Size: 10, Color: Blue</small>
+                                            <div class="d-flex justify-content-between mt-1">
+                                                <span class="text-muted">Qty: 1</span>
+                                                <span class="fw-bold">$129.99</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Discount Code -->
+                                <div class="discount-section mb-4">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Discount code" id="discountCode">
+                                        <button class="btn btn-outline-secondary" type="button" id="applyDiscount">Apply</button>
+                                    </div>
+                                </div>
+
+                                <!-- Price Breakdown -->
+                                <div class="price-breakdown">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Subtotal</span>
+                                        <span>$519.97</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2 text-success">
+                                        <span>Discount</span>
+                                        <span>-$0.00</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Shipping</span>
+                                        <span>$9.99</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Tax</span>
+                                        <span>$41.60</span>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between fw-bold fs-5">
+                                        <span>Total</span>
+                                        <span class="text-orange">$571.56</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-orange w-100 btn-lg" id="placeOrderBtn">
+                                    <i class="fas fa-lock me-2"></i>Place Order
+                                </button>
+                                <p class="text-center text-muted small mt-2 mb-0">
+                                    <i class="fas fa-shield-alt me-1"></i>
+                                    Your payment information is secure
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Security & Trust -->
+                        <div class="security-badges mt-4 text-center">
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <div class="security-badge">
+                                        <i class="fas fa-shield-alt text-success fs-4"></i>
+                                        <small class="d-block text-muted">SSL Secure</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="security-badge">
+                                        <i class="fas fa-truck text-primary fs-4"></i>
+                                        <small class="d-block text-muted">Fast Shipping</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="security-badge">
+                                        <i class="fas fa-undo text-orange fs-4"></i>
+                                        <small class="d-block text-muted">Easy Returns</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Company Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+                    </h5>
+                    <p class="text-light-50 mb-3">Your premier online marketplace connecting buyers and sellers worldwide with quality products and exceptional service.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-light-75 text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light-75 text-decoration-none">Contact</a></li>
+                        <li class="mb-2"><a href="help.html" class="text-light-75 text-decoration-none">Help Center</a></li>
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="shop.html?category=fashion" class="text-light-75 text-decoration-none">Fashion</a></li>
+                        <li class="mb-2"><a href="shop.html?category=electronics" class="text-light-75 text-decoration-none">Electronics</a></li>
+                        <li class="mb-2"><a href="shop.html?category=home" class="text-light-75 text-decoration-none">Home & Living</a></li>
+                        <li class="mb-2"><a href="shop.html?category=beauty" class="text-light-75 text-decoration-none">Beauty</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Customer Service</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">Track Order</a></li>
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">Returns</a></li>
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">Shipping Info</a></li>
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Stay Updated</h6>
+                    <p class="text-light-75 mb-3">Subscribe to get special offers and updates.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-orange" type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="my-4">
+            
+            <!-- Copyright -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-light-50 mb-0">&copy; 2024 Bizzhuss. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa text-light-75 me-2 fs-5"></i>
+                        <i class="fab fa-cc-mastercard text-light-75 me-2 fs-5"></i>
+                        <i class="fab fa-cc-amex text-light-75 me-2 fs-5"></i>
+                        <i class="fab fa-paypal text-light-75 fs-5"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Payment method handling
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const creditCardDetails = document.getElementById('creditCardDetails');
+                if (this.value === 'credit') {
+                    creditCardDetails.style.display = 'block';
+                } else {
+                    creditCardDetails.style.display = 'none';
+                }
+            });
+        });
+
+        // Card number formatting
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // Expiry date formatting
+        document.getElementById('expiryDate').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // CVV validation
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // Apply discount code
+        document.getElementById('applyDiscount').addEventListener('click', function() {
+            const discountCode = document.getElementById('discountCode').value;
+            if (discountCode) {
+                // Here you would normally validate the discount code
+                alert('Discount code functionality would be implemented here');
+            }
+        });
+
+        // Form validation and submission
+        document.getElementById('placeOrderBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            const form = document.getElementById('checkoutForm');
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked');
+            
+            if (!form.checkValidity() || !paymentMethod) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            if (paymentMethod.value === 'credit') {
+                const cardNumber = document.getElementById('cardNumber').value;
+                const expiryDate = document.getElementById('expiryDate').value;
+                const cvv = document.getElementById('cvv').value;
+                const cardName = document.getElementById('cardName').value;
+                
+                if (!cardNumber || !expiryDate || !cvv || !cardName) {
+                    alert('Please fill in all credit card details');
+                    return;
+                }
+            }
+            
+            // Simulate order processing
+            this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                alert('Order placed successfully! You will be redirected to the order confirmation page.');
+                // window.location.href = 'order-confirmation.html';
+            }, 2000);
+        });
+
+        // Auto-populate billing address
+        document.getElementById('sameAsBilling').addEventListener('change', function() {
+            if (this.checked) {
+                // Here you would copy shipping address to billing address fields
+                console.log('Use shipping address for billing');
+            }
+        });
+    </script>
+</body>
+</html>

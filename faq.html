@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Bizzhuss</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shop.html?category=fashion">Fashion</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=home">Home & Living</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=beauty">Beauty</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=sports">Sports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="shop.html">View All Categories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html">Help Center</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Search Bar -->
+                <form class="d-flex mx-3 flex-grow-1" style="max-width: 400px;">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Search products...">
+                        <button class="btn btn-orange" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- User Actions -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Sell Button -->
+                    <a href="vendor-register.html" class="btn btn-outline-orange btn-sm me-3 d-none d-lg-inline-block">
+                        <i class="fas fa-store me-1"></i>Sell on Bizzhuss
+                    </a>
+                    
+                    <!-- Action Icons -->
+                    <div class="action-icons d-flex align-items-center me-3">
+                        <!-- Wishlist -->
+                        <a href="wishlist.html" class="nav-icon position-relative me-3" title="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="icon-badge" id="wishlistCount">0</span>
+                        </a>
+                        
+                        <!-- Cart -->
+                        <a href="checkout.html" class="nav-icon position-relative me-3" title="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="icon-badge" id="cartCount">0</span>
+                        </a>
+                        
+                        <!-- Notifications -->
+                        <div class="dropdown me-3">
+                            <a href="#" class="nav-icon position-relative" data-bs-toggle="dropdown" title="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="icon-badge" id="notificationCount">0</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                                <h6 class="dropdown-header">Notifications</h6>
+                                <div class="dropdown-item-text text-center">
+                                    <small class="text-muted">No new notifications</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline ms-2">Account</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li><h6 class="dropdown-header">Welcome!</h6></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt me-2"></i>Login</a></li>
+                            <li><a class="dropdown-item" href="register.html"><i class="fas fa-user-plus me-2"></i>Register</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="fas fa-heart me-2"></i>My Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item d-md-none" href="vendor-register.html"><i class="fas fa-store me-2"></i>Sell on Bizzhuss</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="bg-light py-3">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active">FAQ</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- FAQ Header -->
+    <section class="py-4 bg-orange text-white">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="h2 mb-2">
+                    <i class="fas fa-question-circle me-2"></i>
+                    Frequently Asked Questions
+                </h1>
+                <p class="lead mb-0">Find answers to common questions about Bizzhuss</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Search -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="search-box">
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-lg" placeholder="Search FAQs..." id="faqSearch">
+                            <button class="btn btn-orange" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Categories -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card h-100 text-center category-card">
+                        <div class="card-body">
+                            <i class="fas fa-shopping-cart fa-3x text-orange mb-3"></i>
+                            <h5>Shopping & Orders</h5>
+                            <p class="text-muted">Questions about placing orders, payments, and delivery</p>
+                            <a href="#shopping-orders" class="btn btn-outline-orange">View Questions</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 text-center category-card">
+                        <div class="card-body">
+                            <i class="fas fa-store fa-3x text-orange mb-3"></i>
+                            <h5>Selling on Bizzhuss</h5>
+                            <p class="text-muted">Information for vendors and sellers</p>
+                            <a href="#selling" class="btn btn-outline-orange">View Questions</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 text-center category-card">
+                        <div class="card-body">
+                            <i class="fas fa-user-shield fa-3x text-orange mb-3"></i>
+                            <h5>Account & Security</h5>
+                            <p class="text-muted">Managing your account and staying secure</p>
+                            <a href="#account-security" class="btn btn-outline-orange">View Questions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Shopping & Orders -->
+            <div id="shopping-orders" class="faq-category mb-5">
+                <h2 class="h3 text-orange mb-4">
+                    <i class="fas fa-shopping-cart me-2"></i>
+                    Shopping & Orders
+                </h2>
+                
+                <div class="accordion" id="shoppingAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#shopping1">
+                                How do I place an order?
+                            </button>
+                        </h2>
+                        <div id="shopping1" class="accordion-collapse collapse show" data-bs-parent="#shoppingAccordion">
+                            <div class="accordion-body">
+                                <p>To place an order on Bizzhuss:</p>
+                                <ol>
+                                    <li>Browse products or use the search function to find what you need</li>
+                                    <li>Click on a product to view details and select options (size, color, etc.)</li>
+                                    <li>Click "Add to Cart" to add the item to your shopping cart</li>
+                                    <li>Continue shopping or click the cart icon to review your items</li>
+                                    <li>Click "Proceed to Checkout" when ready</li>
+                                    <li>Enter your shipping and payment information</li>
+                                    <li>Review your order and click "Place Order" to complete the purchase</li>
+                                </ol>
+                                <p>You'll receive an order confirmation email once your order is successfully placed.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#shopping2">
+                                What payment methods do you accept?
+                            </button>
+                        </h2>
+                        <div id="shopping2" class="accordion-collapse collapse" data-bs-parent="#shoppingAccordion">
+                            <div class="accordion-body">
+                                <p>We accept the following payment methods:</p>
+                                <ul>
+                                    <li><strong>Credit/Debit Cards:</strong> Visa, Mastercard, American Express, Discover</li>
+                                    <li><strong>PayPal:</strong> Pay using your PayPal account balance or linked payment methods</li>
+                                    <li><strong>Apple Pay:</strong> Quick checkout using Touch ID or Face ID</li>
+                                    <li><strong>Google Pay:</strong> Fast and secure payments with Google</li>
+                                </ul>
+                                <p>All payments are processed securely using industry-standard encryption.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#shopping3">
+                                How can I track my order?
+                            </button>
+                        </h2>
+                        <div id="shopping3" class="accordion-collapse collapse" data-bs-parent="#shoppingAccordion">
+                            <div class="accordion-body">
+                                <p>You can track your order in several ways:</p>
+                                <ul>
+                                    <li><strong>My Orders:</strong> Log into your account and visit the "My Orders" section</li>
+                                    <li><strong>Email Updates:</strong> We'll send tracking information to your email address</li>
+                                    <li><strong>Order Confirmation:</strong> Use the order number from your confirmation email</li>
+                                    <li><strong>SMS Notifications:</strong> Opt-in to receive text updates about your order status</li>
+                                </ul>
+                                <p>Tracking information is typically available within 24-48 hours after your order ships.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#shopping4">
+                                What is your return policy?
+                            </button>
+                        </h2>
+                        <div id="shopping4" class="accordion-collapse collapse" data-bs-parent="#shoppingAccordion">
+                            <div class="accordion-body">
+                                <p>Our return policy varies by seller, but generally includes:</p>
+                                <ul>
+                                    <li><strong>Return Window:</strong> Most items can be returned within 30 days</li>
+                                    <li><strong>Condition:</strong> Items must be in original, unused condition with tags</li>
+                                    <li><strong>Return Shipping:</strong> May be covered by seller or buyer depending on reason</li>
+                                    <li><strong>Refund Processing:</strong> Refunds typically processed within 5-7 business days</li>
+                                </ul>
+                                <p>Check individual product pages for specific return policies from each seller.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selling on Bizzhuss -->
+            <div id="selling" class="faq-category mb-5">
+                <h2 class="h3 text-orange mb-4">
+                    <i class="fas fa-store me-2"></i>
+                    Selling on Bizzhuss
+                </h2>
+                
+                <div class="accordion" id="sellingAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#selling1">
+                                How do I become a seller?
+                            </button>
+                        </h2>
+                        <div id="selling1" class="accordion-collapse collapse" data-bs-parent="#sellingAccordion">
+                            <div class="accordion-body">
+                                <p>To start selling on Bizzhuss:</p>
+                                <ol>
+                                    <li>Click "Sell on Bizzhuss" in the navigation menu</li>
+                                    <li>Complete the vendor registration form</li>
+                                    <li>Provide business information and tax details</li>
+                                    <li>Submit required documentation for verification</li>
+                                    <li>Wait for account approval (typically 1-3 business days)</li>
+                                    <li>Set up your store profile and payment information</li>
+                                    <li>Start listing your products!</li>
+                                </ol>
+                                <p>Our team will guide you through the onboarding process.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#selling2">
+                                What fees do you charge sellers?
+                            </button>
+                        </h2>
+                        <div id="selling2" class="accordion-collapse collapse" data-bs-parent="#sellingAccordion">
+                            <div class="accordion-body">
+                                <p>Our fee structure is designed to be transparent and competitive:</p>
+                                <ul>
+                                    <li><strong>Listing Fees:</strong> Free for basic listings</li>
+                                    <li><strong>Transaction Fees:</strong> 3-8% commission based on product category</li>
+                                    <li><strong>Payment Processing:</strong> 2.9% + $0.30 per transaction</li>
+                                    <li><strong>Premium Features:</strong> Optional paid features for enhanced visibility</li>
+                                </ul>
+                                <p>You only pay when you make a sale. No monthly subscriptions or hidden fees.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#selling3">
+                                When do I get paid?
+                            </button>
+                        </h2>
+                        <div id="selling3" class="accordion-collapse collapse" data-bs-parent="#sellingAccordion">
+                            <div class="accordion-body">
+                                <p>Payment schedule and process:</p>
+                                <ul>
+                                    <li><strong>Payment Frequency:</strong> Weekly payments every Friday</li>
+                                    <li><strong>Payment Method:</strong> Direct deposit to your linked bank account</li>
+                                    <li><strong>Hold Period:</strong> 7-day hold on first few transactions for new sellers</li>
+                                    <li><strong>Minimum Payout:</strong> $25 minimum balance required for payout</li>
+                                </ul>
+                                <p>You can view your earnings and payment history in your seller dashboard.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account & Security -->
+            <div id="account-security" class="faq-category mb-5">
+                <h2 class="h3 text-orange mb-4">
+                    <i class="fas fa-user-shield me-2"></i>
+                    Account & Security
+                </h2>
+                
+                <div class="accordion" id="accountAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#account1">
+                                How do I reset my password?
+                            </button>
+                        </h2>
+                        <div id="account1" class="accordion-collapse collapse" data-bs-parent="#accountAccordion">
+                            <div class="accordion-body">
+                                <p>To reset your password:</p>
+                                <ol>
+                                    <li>Go to the login page and click "Forgot Password?"</li>
+                                    <li>Enter the email address associated with your account</li>
+                                    <li>Check your email for a password reset link</li>
+                                    <li>Click the link and create a new password</li>
+                                    <li>Confirm your new password and save changes</li>
+                                </ol>
+                                <p>If you don't receive the email, check your spam folder or contact support.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#account2">
+                                How do I update my profile information?
+                            </button>
+                        </h2>
+                        <div id="account2" class="accordion-collapse collapse" data-bs-parent="#accountAccordion">
+                            <div class="accordion-body">
+                                <p>To update your profile information:</p>
+                                <ol>
+                                    <li>Log into your account</li>
+                                    <li>Click on your profile icon and select "My Profile"</li>
+                                    <li>Edit the information you want to change</li>
+                                    <li>Save your changes</li>
+                                </ol>
+                                <p>You can update your name, email, phone number, addresses, and privacy settings.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#account3">
+                                Is my information secure?
+                            </button>
+                        </h2>
+                        <div id="account3" class="accordion-collapse collapse" data-bs-parent="#accountAccordion">
+                            <div class="accordion-body">
+                                <p>We take security seriously and implement multiple layers of protection:</p>
+                                <ul>
+                                    <li><strong>SSL Encryption:</strong> All data transmission is encrypted</li>
+                                    <li><strong>Secure Servers:</strong> Your information is stored on secure, monitored servers</li>
+                                    <li><strong>PCI Compliance:</strong> We follow payment card industry security standards</li>
+                                    <li><strong>Regular Audits:</strong> Security systems are regularly tested and updated</li>
+                                    <li><strong>Privacy Controls:</strong> You control what information is shared</li>
+                                </ul>
+                                <p>Read our <a href="privacy-policy.html">Privacy Policy</a> for more details.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Support -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="h3 mb-3">Still have questions?</h2>
+                <p class="lead text-muted mb-4">Can't find what you're looking for? Our support team is here to help.</p>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="contact-option">
+                            <i class="fas fa-envelope fa-2x text-orange mb-3"></i>
+                            <h5>Email Support</h5>
+                            <p class="text-muted">Get help via email</p>
+                            <a href="mailto:support@bizzhuss.com" class="btn btn-outline-orange">Email Us</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="contact-option">
+                            <i class="fas fa-phone fa-2x text-orange mb-3"></i>
+                            <h5>Phone Support</h5>
+                            <p class="text-muted">Call us for immediate help</p>
+                            <a href="tel:1-800-BIZZHUSS" class="btn btn-outline-orange">Call Now</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="contact-option">
+                            <i class="fas fa-comments fa-2x text-orange mb-3"></i>
+                            <h5>Live Chat</h5>
+                            <p class="text-muted">Chat with our support team</p>
+                            <button class="btn btn-outline-orange" id="liveChatBtn">Start Chat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Company Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+                    </h5>
+                    <p class="text-light-50 mb-3">Your premier online marketplace connecting buyers and sellers worldwide with quality products and exceptional service.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-light-75 text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light-75 text-decoration-none">Contact</a></li>
+                        <li class="mb-2"><a href="help.html" class="text-light-75 text-decoration-none">Help Center</a></li>
+                        <li class="mb-2"><a href="privacy-policy.html" class="text-light-75 text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="shop.html?category=fashion" class="text-light-75 text-decoration-none">Fashion</a></li>
+                        <li class="mb-2"><a href="shop.html?category=electronics" class="text-light-75 text-decoration-none">Electronics</a></li>
+                        <li class="mb-2"><a href="shop.html?category=home" class="text-light-75 text-decoration-none">Home & Living</a></li>
+                        <li class="mb-2"><a href="shop.html?category=beauty" class="text-light-75 text-decoration-none">Beauty</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Customer Service</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">Track Order</a></li>
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">Returns</a></li>
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">Shipping Info</a></li>
+                        <li class="mb-2"><a href="faq.html" class="text-light-75 text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Stay Updated</h6>
+                    <p class="text-light-75 mb-3">Subscribe to get special offers and updates.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-orange" type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="my-4">
+            
+            <!-- Copyright -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-light-50 mb-0">&copy; 2024 Bizzhuss. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="legal-links">
+                        <a href="terms-of-service.html" class="text-light-75 text-decoration-none me-3">Terms of Service</a>
+                        <a href="privacy-policy.html" class="text-light-75 text-decoration-none">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // FAQ Search functionality
+        document.getElementById('faqSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            
+            accordionItems.forEach(item => {
+                const button = item.querySelector('.accordion-button');
+                const body = item.querySelector('.accordion-body');
+                const text = (button.textContent + ' ' + body.textContent).toLowerCase();
+                
+                if (text.includes(searchTerm) || searchTerm === '') {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth scrolling for category links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Live chat button
+        document.getElementById('liveChatBtn').addEventListener('click', function() {
+            alert('Live chat feature would be implemented here. For now, please use email or phone support.');
+        });
+    </script>
+
+    <style>
+        .text-orange {
+            color: #ff6b35 !important;
+        }
+
+        .btn-orange {
+            background-color: #ff6b35;
+            border-color: #ff6b35;
+            color: white;
+        }
+
+        .btn-orange:hover {
+            background-color: #e55a2b;
+            border-color: #e55a2b;
+            color: white;
+        }
+
+        .btn-outline-orange {
+            border-color: #ff6b35;
+            color: #ff6b35;
+        }
+
+        .btn-outline-orange:hover {
+            background-color: #ff6b35;
+            border-color: #ff6b35;
+            color: white;
+        }
+
+        .bg-orange {
+            background-color: #ff6b35 !important;
+        }
+
+        .category-card {
+            transition: transform 0.3s ease;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(255, 107, 53, 0.1);
+            color: #ff6b35;
+        }
+
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 53, 0.25);
+        }
+
+        .contact-option {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .faq-category {
+            scroll-margin-top: 100px;
+        }
+    </style>
+</body>
+</html>

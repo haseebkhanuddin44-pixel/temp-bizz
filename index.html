@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bizzhuss - Your Premier Online Marketplace</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shop.html?category=fashion">Fashion</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=home">Home & Living</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=beauty">Beauty</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=sports">Sports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="shop.html">View All Categories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html">Help Center</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Search Bar -->
+                <form class="d-flex mx-3 flex-grow-1" style="max-width: 400px;">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Search for products..." id="searchInput">
+                        <button class="btn btn-orange" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- User Actions -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Sell Button -->
+                    <a href="vendor-register.html" class="btn btn-outline-orange btn-sm me-3 d-none d-lg-inline-block">
+                        <i class="fas fa-store me-1"></i>Sell on Bizzhuss
+                    </a>
+                    
+                    <!-- Action Icons -->
+                    <div class="action-icons d-flex align-items-center me-3">
+                        <!-- Wishlist -->
+                        <a href="wishlist.html" class="nav-icon position-relative me-3" title="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="icon-badge" id="wishlistCount">0</span>
+                        </a>
+                        
+                        <!-- Cart -->
+                        <a href="cart.html" class="nav-icon position-relative me-3" title="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="icon-badge" id="cartCount">0</span>
+                        </a>
+                        
+                        <!-- Notifications (for logged in users) -->
+                        <div class="dropdown me-3">
+                            <a href="#" class="nav-icon position-relative" data-bs-toggle="dropdown" title="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="icon-badge" id="notificationCount">3</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                                <h6 class="dropdown-header">Notifications</h6>
+                                <div class="dropdown-item-text">
+                                    <div class="d-flex align-items-start">
+                                        <div class="notification-icon bg-success me-2">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold small">Order Delivered</div>
+                                            <div class="text-muted small">Your order #12345 has been delivered</div>
+                                            <div class="text-muted small">2 hours ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="dropdown-divider">
+                                <div class="dropdown-item-text">
+                                    <div class="d-flex align-items-start">
+                                        <div class="notification-icon bg-info me-2">
+                                            <i class="fas fa-tag"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold small">Special Offer</div>
+                                            <div class="text-muted small">50% off on Electronics</div>
+                                            <div class="text-muted small">1 day ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="dropdown-divider">
+                                <a class="dropdown-item text-center small" href="#">View all notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline ms-2">Account</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li><h6 class="dropdown-header">Welcome!</h6></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt me-2"></i>Login</a></li>
+                            <li><a class="dropdown-item" href="register.html"><i class="fas fa-user-plus me-2"></i>Register</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="fas fa-heart me-2"></i>My Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item d-md-none" href="vendor-register.html"><i class="fas fa-store me-2"></i>Sell on Bizzhuss</a></li>
+                            <li><a class="dropdown-item" href="admin-login.html"><i class="fas fa-shield-alt me-2 text-warning"></i>Admin Panel</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section / Image Slider -->
+    <section class="hero-section">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="hero-slide d-flex align-items-center" style="background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6">
+                                    <h1 class="display-4 fw-bold text-white mb-4">Flash Sale Up to 70% Off!</h1>
+                                    <p class="lead text-white mb-4">Discover amazing deals on thousands of products from trusted vendors worldwide.</p>
+                                    <a href="shop.html" class="btn btn-white btn-lg">Shop Now <i class="fas fa-arrow-right ms-2"></i></a>
+                                </div>
+                                <div class="col-lg-6 text-center">
+                                    <i class="fas fa-shopping-bag hero-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-item">
+                    <div class="hero-slide d-flex align-items-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6">
+                                    <h1 class="display-4 fw-bold text-white mb-4">New Arrivals Collection</h1>
+                                    <p class="lead text-white mb-4">Be the first to grab the latest trends in fashion, electronics, and lifestyle products.</p>
+                                    <a href="shop.html?filter=new" class="btn btn-white btn-lg">Explore New <i class="fas fa-star ms-2"></i></a>
+                                </div>
+                                <div class="col-lg-6 text-center">
+                                    <i class="fas fa-gift hero-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="carousel-item">
+                    <div class="hero-slide d-flex align-items-center" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6">
+                                    <h1 class="display-4 fw-bold text-white mb-4">Join Our Vendor Network</h1>
+                                    <p class="lead text-white mb-4">Start selling your products to millions of customers. Easy setup, great support.</p>
+                                    <div class="d-flex gap-3">
+                                        <a href="vendor-register.html" class="btn btn-white btn-lg">Become a Seller <i class="fas fa-handshake ms-2"></i></a>
+                                        <a href="admin-login.html" class="btn btn-outline-light btn-lg" title="Admin Access">
+                                            <i class="fas fa-shield-alt me-2"></i>Admin Panel
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 text-center">
+                                    <i class="fas fa-store hero-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Product Categories Section -->
+    <section class="categories-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5" data-aos="fade-up">
+                    <h2 class="section-title fw-bold">Shop by Categories</h2>
+                    <p class="text-muted">Explore our wide range of product categories</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                    <a href="shop.html?category=fashion" class="category-card text-decoration-none">
+                        <div class="category-item text-center p-4 h-100">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                            <h5 class="fw-bold">Fashion</h5>
+                            <p class="text-muted small">Clothing & Accessories</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                    <a href="shop.html?category=electronics" class="category-card text-decoration-none">
+                        <div class="category-item text-center p-4 h-100">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <h5 class="fw-bold">Electronics</h5>
+                            <p class="text-muted small">Gadgets & Devices</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                    <a href="shop.html?category=home" class="category-card text-decoration-none">
+                        <div class="category-item text-center p-4 h-100">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h5 class="fw-bold">Home & Living</h5>
+                            <p class="text-muted small">Furniture & Decor</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+                    <a href="shop.html?category=beauty" class="category-card text-decoration-none">
+                        <div class="category-item text-center p-4 h-100">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <h5 class="fw-bold">Beauty</h5>
+                            <p class="text-muted small">Skincare & Cosmetics</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="500">
+                    <a href="shop.html?category=sports" class="category-card text-decoration-none">
+                        <div class="category-item text-center p-4 h-100">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <h5 class="fw-bold">Sports</h5>
+                            <p class="text-muted small">Fitness & Outdoor</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="600">
+                    <a href="shop.html?category=books" class="category-card text-decoration-none">
+                        <div class="category-item text-center p-4 h-100">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h5 class="fw-bold">Books</h5>
+                            <p class="text-muted small">Literature & Education</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="700">
+                    <a href="shop.html?category=automotive" class="category-card text-decoration-none">
+                        <div class="category-item text-center p-4 h-100">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <h5 class="fw-bold">Automotive</h5>
+                            <p class="text-muted small">Car Accessories</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="800">
+                    <a href="shop.html" class="category-card text-decoration-none">
+                        <div class="category-item text-center p-4 h-100">
+                            <div class="category-icon mb-3">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </div>
+                            <h5 class="fw-bold">More</h5>
+                            <p class="text-muted small">View All Categories</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5" data-aos="fade-up">
+                    <h2 class="section-title fw-bold">Featured Products</h2>
+                    <p class="text-muted">Hand-picked products just for you</p>
+                </div>
+            </div>
+            <div class="row g-4" id="featuredProductsContainer">
+                <!-- Featured products will be dynamically loaded here -->
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <a href="shop.html" class="btn btn-orange btn-lg">View All Products</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Products Section -->
+    <section class="latest-products py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5" data-aos="fade-up">
+                    <h2 class="section-title fw-bold">Latest Arrivals</h2>
+                    <p class="text-muted">Discover the newest additions to our marketplace</p>
+                </div>
+            </div>
+            <div class="row g-4" id="latestProductsContainer">
+                <!-- Latest products will be dynamically loaded here -->
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <a href="shop.html?filter=new" class="btn btn-outline-orange btn-lg">View All New Arrivals</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section py-5 bg-orange text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h3 class="fw-bold mb-3">Stay Updated with Bizzhuss</h3>
+                    <p class="mb-0">Get the latest deals, new arrivals, and exclusive offers directly in your inbox.</p>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <form class="newsletter-form mt-3 mt-lg-0">
+                        <div class="input-group">
+                            <input type="email" class="form-control form-control-lg" placeholder="Enter your email address" required>
+                            <button class="btn btn-white btn-lg px-4" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+                    </h5>
+                    <p class="text-muted">Your premier online marketplace connecting buyers and sellers worldwide. Quality products, trusted vendors, exceptional service.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-muted me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-muted me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-muted me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="help.html">Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Categories</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="shop.html?category=fashion">Fashion</a></li>
+                        <li><a href="shop.html?category=electronics">Electronics</a></li>
+                        <li><a href="shop.html?category=home">Home & Living</a></li>
+                        <li><a href="shop.html?category=beauty">Beauty</a></li>
+                        <li><a href="shop.html?category=sports">Sports</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Support</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="help.html#faq">FAQs</a></li>
+                        <li><a href="help.html#shipping">Shipping Info</a></li>
+                        <li><a href="help.html#returns">Returns</a></li>
+                        <li><a href="vendor-register.html">Become a Seller</a></li>
+                        <li><a href="help.html#policies">Policies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <div class="contact-info text-muted small">
+                        <p><i class="fas fa-envelope me-2"></i>support@bizzhuss.com</p>
+                        <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i>123 Business Street, City, State 12345</p>
+                    </div>
+                    <div class="payment-methods mt-3">
+                        <small class="text-muted">We Accept:</small><br>
+                        <i class="fab fa-cc-visa fs-4 me-2"></i>
+                        <i class="fab fa-cc-mastercard fs-4 me-2"></i>
+                        <i class="fab fa-cc-paypal fs-4 me-2"></i>
+                        <i class="fab fa-cc-stripe fs-4"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="small text-muted mb-0">&copy; 2024 Bizzhuss. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy-policy.html" class="text-muted small me-3">Privacy Policy</a>
+                    <a href="terms-of-service.html" class="text-muted small me-3">Terms of Service</a>
+                    <a href="faq.html" class="text-muted small me-3">FAQ</a>
+                    <a href="admin-login.html" class="text-warning small" title="Admin Access">
+                        <i class="fas fa-shield-alt me-1"></i>Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="btn btn-orange scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

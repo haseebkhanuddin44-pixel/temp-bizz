@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Bizzhuss</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shop.html?category=fashion">Fashion</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=home">Home & Living</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=beauty">Beauty</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=sports">Sports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="shop.html">View All Categories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html">Help Center</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Search Bar -->
+                <form class="d-flex mx-3 flex-grow-1" style="max-width: 400px;">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Search products...">
+                        <button class="btn btn-orange" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- User Actions -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Sell Button -->
+                    <a href="vendor-register.html" class="btn btn-outline-orange btn-sm me-3 d-none d-lg-inline-block">
+                        <i class="fas fa-store me-1"></i>Sell on Bizzhuss
+                    </a>
+                    
+                    <!-- Action Icons -->
+                    <div class="action-icons d-flex align-items-center me-3">
+                        <!-- Wishlist -->
+                        <a href="wishlist.html" class="nav-icon position-relative me-3" title="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="icon-badge" id="wishlistCount">0</span>
+                        </a>
+                        
+                        <!-- Cart -->
+                        <a href="cart.html" class="nav-icon position-relative me-3" title="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="icon-badge" id="cartCount">0</span>
+                        </a>
+                        
+                        <!-- Notifications -->
+                        <div class="dropdown me-3">
+                            <a href="#" class="nav-icon position-relative" data-bs-toggle="dropdown" title="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="icon-badge" id="notificationCount">0</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                                <h6 class="dropdown-header">Notifications</h6>
+                                <div class="dropdown-item-text text-center">
+                                    <small class="text-muted">No new notifications</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline ms-2">Account</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li><h6 class="dropdown-header">Welcome!</h6></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt me-2"></i>Login</a></li>
+                            <li><a class="dropdown-item" href="register.html"><i class="fas fa-user-plus me-2"></i>Register</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="fas fa-heart me-2"></i>My Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item d-md-none" href="vendor-register.html"><i class="fas fa-store me-2"></i>Sell on Bizzhuss</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="bg-light py-3">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active">Terms of Service</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Terms of Service Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-orange text-white">
+                            <h1 class="h3 mb-0">
+                                <i class="fas fa-file-contract me-2"></i>
+                                Terms of Service
+                            </h1>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted">
+                                <strong>Last updated:</strong> September 28, 2024
+                            </p>
+
+                            <div class="terms-section">
+                                <h3>1. Acceptance of Terms</h3>
+                                <p>By accessing and using the Bizzhuss marketplace ("Service"), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.</p>
+                                <p>These Terms of Service ("Terms") constitute a legally binding agreement between you and Bizzhuss ("Company," "we," or "us") regarding your use of our marketplace platform.</p>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>2. Description of Service</h3>
+                                <p>Bizzhuss is an online marketplace that connects buyers and sellers of various products and services. Our platform provides:</p>
+                                <ul>
+                                    <li>A marketplace for vendors to list and sell products</li>
+                                    <li>Tools for buyers to discover and purchase products</li>
+                                    <li>Payment processing services</li>
+                                    <li>Customer support and dispute resolution</li>
+                                    <li>Product reviews and ratings system</li>
+                                </ul>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>3. User Accounts</h3>
+                                <p>To use certain features of our Service, you must create an account. You agree to:</p>
+                                <ul>
+                                    <li>Provide accurate, current, and complete information</li>
+                                    <li>Maintain the security of your password and account</li>
+                                    <li>Accept responsibility for all activities under your account</li>
+                                    <li>Notify us immediately of any unauthorized use</li>
+                                    <li>Not share your account with others</li>
+                                </ul>
+                                <p>We reserve the right to suspend or terminate accounts that violate these terms or engage in fraudulent activity.</p>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>4. Buyer Responsibilities</h3>
+                                <p>As a buyer on our platform, you agree to:</p>
+                                <ul>
+                                    <li>Provide accurate shipping and billing information</li>
+                                    <li>Make payments for purchased items in a timely manner</li>
+                                    <li>Review product descriptions and seller policies before purchasing</li>
+                                    <li>Contact sellers directly for product-specific questions</li>
+                                    <li>Leave honest and constructive reviews</li>
+                                    <li>Follow our return and refund policies</li>
+                                </ul>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>5. Seller Responsibilities</h3>
+                                <p>As a seller on our platform, you agree to:</p>
+                                <ul>
+                                    <li>Provide accurate product descriptions and images</li>
+                                    <li>Maintain adequate inventory levels</li>
+                                    <li>Process and ship orders promptly</li>
+                                    <li>Provide excellent customer service</li>
+                                    <li>Honor your stated return and refund policies</li>
+                                    <li>Pay applicable fees and commissions</li>
+                                    <li>Comply with all applicable laws and regulations</li>
+                                </ul>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>6. Prohibited Activities</h3>
+                                <p>Users are prohibited from:</p>
+                                <ul>
+                                    <li>Selling counterfeit, illegal, or prohibited items</li>
+                                    <li>Engaging in fraudulent or deceptive practices</li>
+                                    <li>Manipulating reviews or ratings</li>
+                                    <li>Harassing or threatening other users</li>
+                                    <li>Violating intellectual property rights</li>
+                                    <li>Circumventing platform fees</li>
+                                    <li>Creating multiple accounts to evade restrictions</li>
+                                </ul>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>7. Fees and Payments</h3>
+                                <p>Our fee structure includes:</p>
+                                <ul>
+                                    <li><strong>Listing Fees:</strong> No charges for basic listings</li>
+                                    <li><strong>Transaction Fees:</strong> Commission on successful sales (varies by category)</li>
+                                    <li><strong>Payment Processing:</strong> Standard payment processing fees apply</li>
+                                    <li><strong>Premium Features:</strong> Optional paid features for enhanced visibility</li>
+                                </ul>
+                                <p>All fees are clearly disclosed before you commit to any transaction. Fees are non-refundable except as required by law.</p>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>8. Intellectual Property</h3>
+                                <p>You retain ownership of your content, but grant us a license to use it on our platform. You agree not to:</p>
+                                <ul>
+                                    <li>Infringe on others' intellectual property rights</li>
+                                    <li>Use copyrighted materials without permission</li>
+                                    <li>Upload content that violates trademark rights</li>
+                                </ul>
+                                <p>We respect intellectual property rights and will respond to valid takedown requests.</p>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>9. Privacy and Data Protection</h3>
+                                <p>Your privacy is important to us. Please review our <a href="privacy-policy.html">Privacy Policy</a> to understand how we collect, use, and protect your information. By using our Service, you consent to our privacy practices.</p>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>10. Returns and Refunds</h3>
+                                <p>Return and refund policies vary by seller. Generally:</p>
+                                <ul>
+                                    <li>Buyers should review seller-specific return policies</li>
+                                    <li>Items must be returned in original condition</li>
+                                    <li>Return shipping costs may apply</li>
+                                    <li>We may mediate disputes between buyers and sellers</li>
+                                    <li>Certain items may not be eligible for returns</li>
+                                </ul>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>11. Limitation of Liability</h3>
+                                <p>To the maximum extent permitted by law, Bizzhuss shall not be liable for:</p>
+                                <ul>
+                                    <li>Indirect, incidental, or consequential damages</li>
+                                    <li>Lost profits, data, or business opportunities</li>
+                                    <li>Actions or omissions of third-party sellers or buyers</li>
+                                    <li>Product defects or quality issues</li>
+                                    <li>Interruption or unavailability of services</li>
+                                </ul>
+                                <p>Our total liability shall not exceed the fees paid to us in the 12 months preceding the claim.</p>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>12. Indemnification</h3>
+                                <p>You agree to indemnify and hold harmless Bizzhuss from any claims, damages, losses, or expenses arising from:</p>
+                                <ul>
+                                    <li>Your use of the Service</li>
+                                    <li>Your violation of these Terms</li>
+                                    <li>Your violation of any rights of another person or entity</li>
+                                    <li>Your products or services offered through the platform</li>
+                                </ul>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>13. Dispute Resolution</h3>
+                                <p>For disputes between users, we provide mediation services but are not obligated to resolve all conflicts. For disputes with Bizzhuss:</p>
+                                <ul>
+                                    <li>Initial resolution should be attempted through customer support</li>
+                                    <li>Binding arbitration may be required for certain disputes</li>
+                                    <li>Class action lawsuits are waived where legally permissible</li>
+                                    <li>Applicable law is that of our jurisdiction</li>
+                                </ul>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>14. Termination</h3>
+                                <p>We may terminate or suspend your account and access to the Service at our discretion, with or without cause, and with or without notice. Reasons for termination may include:</p>
+                                <ul>
+                                    <li>Violation of these Terms</li>
+                                    <li>Illegal or fraudulent activity</li>
+                                    <li>Extended inactivity</li>
+                                    <li>Abuse of other users or our support team</li>
+                                </ul>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>15. Changes to Terms</h3>
+                                <p>We reserve the right to modify these Terms at any time. Changes will be effective immediately upon posting. Your continued use of the Service constitutes acceptance of the modified Terms. We encourage you to review these Terms periodically.</p>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>16. Governing Law</h3>
+                                <p>These Terms shall be governed by and construed in accordance with the laws of [Your Jurisdiction], without regard to its conflict of law provisions. Any legal action or proceeding shall be brought exclusively in the courts of [Your Jurisdiction].</p>
+                            </div>
+
+                            <div class="terms-section">
+                                <h3>17. Contact Information</h3>
+                                <p>If you have any questions about these Terms of Service, please contact us:</p>
+                                <div class="contact-info bg-light p-3 rounded">
+                                    <p class="mb-2"><strong>Email:</strong> <a href="mailto:legal@bizzhuss.com">legal@bizzhuss.com</a></p>
+                                    <p class="mb-2"><strong>Phone:</strong> 1-800-BIZZHUSS</p>
+                                    <p class="mb-0"><strong>Mail:</strong><br>
+                                    Bizzhuss Legal Department<br>
+                                    123 Commerce Street<br>
+                                    Digital City, DC 12345</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Company Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+                    </h5>
+                    <p class="text-light-50 mb-3">Your premier online marketplace connecting buyers and sellers worldwide with quality products and exceptional service.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-light-75 text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light-75 text-decoration-none">Contact</a></li>
+                        <li class="mb-2"><a href="help.html" class="text-light-75 text-decoration-none">Help Center</a></li>
+                        <li class="mb-2"><a href="privacy-policy.html" class="text-light-75 text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="shop.html?category=fashion" class="text-light-75 text-decoration-none">Fashion</a></li>
+                        <li class="mb-2"><a href="shop.html?category=electronics" class="text-light-75 text-decoration-none">Electronics</a></li>
+                        <li class="mb-2"><a href="shop.html?category=home" class="text-light-75 text-decoration-none">Home & Living</a></li>
+                        <li class="mb-2"><a href="shop.html?category=beauty" class="text-light-75 text-decoration-none">Beauty</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Customer Service</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">Track Order</a></li>
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">Returns</a></li>
+                        <li class="mb-2"><a href="#" class="text-light-75 text-decoration-none">Shipping Info</a></li>
+                        <li class="mb-2"><a href="faq.html" class="text-light-75 text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Stay Updated</h6>
+                    <p class="text-light-75 mb-3">Subscribe to get special offers and updates.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-orange" type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="my-4">
+            
+            <!-- Copyright -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-light-50 mb-0">&copy; 2024 Bizzhuss. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="legal-links">
+                        <a href="terms-of-service.html" class="text-light-75 text-decoration-none me-3">Terms of Service</a>
+                        <a href="privacy-policy.html" class="text-light-75 text-decoration-none">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+
+    <style>
+        .terms-section {
+            margin-bottom: 2rem;
+        }
+
+        .terms-section h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .terms-section h4 {
+            color: #34495e;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .terms-section ul {
+            margin-bottom: 1rem;
+        }
+
+        .terms-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info {
+            border-left: 4px solid #ff6b35;
+        }
+
+        .text-orange {
+            color: #ff6b35 !important;
+        }
+
+        .btn-orange {
+            background-color: #ff6b35;
+            border-color: #ff6b35;
+            color: white;
+        }
+
+        .btn-orange:hover {
+            background-color: #e55a2b;
+            border-color: #e55a2b;
+            color: white;
+        }
+
+        .bg-orange {
+            background-color: #ff6b35 !important;
+        }
+    </style>
+</body>
+</html>

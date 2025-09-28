@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Bizzhuss</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shop.html?category=fashion">Fashion</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=home">Home & Living</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=beauty">Beauty</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=sports">Sports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="shop.html">View All Categories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html">Help Center</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Search Bar -->
+                <form class="d-flex mx-3 flex-grow-1" style="max-width: 400px;">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Search products...">
+                        <button class="btn btn-orange" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- User Actions -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Sell Button -->
+                    <a href="vendor-register.html" class="btn btn-outline-orange btn-sm me-3 d-none d-lg-inline-block">
+                        <i class="fas fa-store me-1"></i>Sell on Bizzhuss
+                    </a>
+                    
+                    <!-- Action Icons -->
+                    <div class="action-icons d-flex align-items-center me-3">
+                        <!-- Wishlist -->
+                        <a href="wishlist.html" class="nav-icon position-relative me-3" title="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="icon-badge" id="wishlistCount">5</span>
+                        </a>
+                        
+                        <!-- Cart -->
+                        <a href="cart.html" class="nav-icon position-relative me-3" title="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="icon-badge" id="cartCount">3</span>
+                        </a>
+                        
+                        <!-- Notifications -->
+                        <div class="dropdown me-3">
+                            <a href="#" class="nav-icon position-relative" data-bs-toggle="dropdown" title="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="icon-badge" id="notificationCount">1</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                                <h6 class="dropdown-header">Notifications</h6>
+                                <div class="dropdown-item-text">
+                                    <div class="d-flex align-items-start">
+                                        <div class="notification-icon bg-info me-2">
+                                            <i class="fas fa-tag"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold small">Flash Sale Alert</div>
+                                            <div class="text-muted small">20% off on electronics today!</div>
+                                            <div class="text-muted small">1 hour ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="dropdown-divider">
+                                <a class="dropdown-item text-center small" href="#">View all notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline ms-2">John Doe</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li><h6 class="dropdown-header">Welcome, John!</h6></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="fas fa-heart me-2"></i>My Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="bg-light py-3">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active">Shopping Cart</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Cart Header -->
+    <section class="cart-header py-4 bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="fw-bold mb-0" data-aos="fade-right">Your Shopping Cart</h2>
+                    <p class="text-muted mb-0" data-aos="fade-right" data-aos-delay="100">
+                        <span id="cartItemCount">3</span> items in your cart
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end" data-aos="fade-left">
+                    <button class="btn btn-outline-secondary" id="clearCartBtn">
+                        <i class="fas fa-trash me-2"></i>Clear Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="cart-content py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Cart Items -->
+                <div class="col-lg-8">
+                    <div class="cart-items" data-aos="fade-up">
+                        <!-- Cart Item 1 -->
+                        <div class="cart-item bg-white rounded shadow-sm p-4 mb-3" data-item-id="1">
+                            <div class="row align-items-center g-3">
+                                <div class="col-md-2 col-4">
+                                    <img src="https://via.placeholder.com/150x150" alt="Product Image" class="img-fluid rounded">
+                                </div>
+                                <div class="col-md-4 col-8">
+                                    <h5 class="product-title mb-1">
+                                        <a href="product.html" class="text-decoration-none">Wireless Bluetooth Headphones</a>
+                                    </h5>
+                                    <p class="text-muted small mb-1">Color: Black, Size: One Size</p>
+                                    <div class="seller-info">
+                                        <small class="text-muted">Sold by: <span class="text-orange">TechWorld Store</span></small>
+                                    </div>
+                                    <div class="product-rating mt-1">
+                                        <div class="stars text-warning small">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <span class="text-muted small ms-1">4.2 (128)</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-6">
+                                    <div class="quantity-controls">
+                                        <label class="form-label small">Quantity:</label>
+                                        <div class="input-group input-group-sm">
+                                            <button class="btn btn-outline-secondary quantity-btn" type="button" data-action="decrease">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                            <input type="number" class="form-control text-center quantity-input" value="2" min="1" max="10">
+                                            <button class="btn btn-outline-secondary quantity-btn" type="button" data-action="increase">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-6 text-center">
+                                    <div class="price-info">
+                                        <div class="current-price h5 fw-bold text-orange mb-0" data-price="49.99">$99.98</div>
+                                        <div class="original-price text-muted text-decoration-line-through small" data-original="79.99">$159.98</div>
+                                        <div class="unit-price text-muted small">$49.99 each</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-12 text-center">
+                                    <div class="item-actions">
+                                        <button class="btn btn-outline-secondary btn-sm me-2 move-to-wishlist" title="Move to Wishlist">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger btn-sm remove-item" title="Remove">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    <div class="availability mt-2">
+                                        <small class="text-success"><i class="fas fa-check"></i> In Stock</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cart Item 2 -->
+                        <div class="cart-item bg-white rounded shadow-sm p-4 mb-3" data-item-id="2">
+                            <div class="row align-items-center g-3">
+                                <div class="col-md-2 col-4">
+                                    <img src="https://via.placeholder.com/150x150" alt="Product Image" class="img-fluid rounded">
+                                </div>
+                                <div class="col-md-4 col-8">
+                                    <h5 class="product-title mb-1">
+                                        <a href="product.html" class="text-decoration-none">Bluetooth Wireless Speaker</a>
+                                    </h5>
+                                    <p class="text-muted small mb-1">Color: Blue, Size: Medium</p>
+                                    <div class="seller-info">
+                                        <small class="text-muted">Sold by: <span class="text-orange">AudioHub</span></small>
+                                    </div>
+                                    <div class="product-rating mt-1">
+                                        <div class="stars text-warning small">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span class="text-muted small ms-1">4.8 (89)</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-6">
+                                    <div class="quantity-controls">
+                                        <label class="form-label small">Quantity:</label>
+                                        <div class="input-group input-group-sm">
+                                            <button class="btn btn-outline-secondary quantity-btn" type="button" data-action="decrease">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                            <input type="number" class="form-control text-center quantity-input" value="1" min="1" max="10">
+                                            <button class="btn btn-outline-secondary quantity-btn" type="button" data-action="increase">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-6 text-center">
+                                    <div class="price-info">
+                                        <div class="current-price h5 fw-bold text-orange mb-0" data-price="59.99">$59.99</div>
+                                        <div class="unit-price text-muted small">$59.99 each</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-12 text-center">
+                                    <div class="item-actions">
+                                        <button class="btn btn-outline-secondary btn-sm me-2 move-to-wishlist" title="Move to Wishlist">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger btn-sm remove-item" title="Remove">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    <div class="availability mt-2">
+                                        <small class="text-success"><i class="fas fa-check"></i> In Stock</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cart Item 3 -->
+                        <div class="cart-item bg-white rounded shadow-sm p-4 mb-3" data-item-id="3">
+                            <div class="row align-items-center g-3">
+                                <div class="col-md-2 col-4">
+                                    <img src="https://via.placeholder.com/150x150" alt="Product Image" class="img-fluid rounded">
+                                </div>
+                                <div class="col-md-4 col-8">
+                                    <h5 class="product-title mb-1">
+                                        <a href="product.html" class="text-decoration-none">USB-C Charging Cable</a>
+                                    </h5>
+                                    <p class="text-muted small mb-1">Length: 2m, Color: White</p>
+                                    <div class="seller-info">
+                                        <small class="text-muted">Sold by: <span class="text-orange">TechAccessories</span></small>
+                                    </div>
+                                    <div class="product-rating mt-1">
+                                        <div class="stars text-warning small">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <span class="text-muted small ms-1">4.3 (45)</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-6">
+                                    <div class="quantity-controls">
+                                        <label class="form-label small">Quantity:</label>
+                                        <div class="input-group input-group-sm">
+                                            <button class="btn btn-outline-secondary quantity-btn" type="button" data-action="decrease">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                            <input type="number" class="form-control text-center quantity-input" value="1" min="1" max="10">
+                                            <button class="btn btn-outline-secondary quantity-btn" type="button" data-action="increase">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-6 text-center">
+                                    <div class="price-info">
+                                        <div class="current-price h5 fw-bold text-orange mb-0" data-price="15.99">$15.99</div>
+                                        <div class="original-price text-muted text-decoration-line-through small" data-original="19.99">$19.99</div>
+                                        <div class="unit-price text-muted small">$15.99 each</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-12 text-center">
+                                    <div class="item-actions">
+                                        <button class="btn btn-outline-secondary btn-sm me-2 move-to-wishlist" title="Move to Wishlist">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger btn-sm remove-item" title="Remove">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    <div class="availability mt-2">
+                                        <small class="text-warning"><i class="fas fa-clock"></i> Limited Stock</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Continue Shopping -->
+                        <div class="continue-shopping mt-4" data-aos="fade-up">
+                            <a href="shop.html" class="btn btn-outline-orange">
+                                <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="order-summary bg-white rounded shadow-sm p-4 sticky-top" style="top: 100px;" data-aos="fade-up" data-aos-delay="200">
+                        <h4 class="fw-bold mb-4">Order Summary</h4>
+                        
+                        <!-- Price Breakdown -->
+                        <div class="price-breakdown">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal (<span id="summaryItemCount">4</span> items):</span>
+                                <span id="subtotalAmount">$175.96</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping:</span>
+                                <span id="shippingAmount" class="text-success">FREE</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax:</span>
+                                <span id="taxAmount">$14.08</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-success">Discount:</span>
+                                <span id="discountAmount" class="text-success">-$20.00</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="h5 fw-bold">Total:</span>
+                                <span class="h5 fw-bold text-orange" id="totalAmount">$170.04</span>
+                            </div>
+                        </div>
+
+                        <!-- Promo Code -->
+                        <div class="promo-code mb-4">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="promoCodeInput" placeholder="Enter promo code">
+                                <button class="btn btn-outline-orange" type="button" id="applyPromoBtn">Apply</button>
+                            </div>
+                            <small class="text-muted">Have a promo code? Enter it above to get additional discounts.</small>
+                        </div>
+
+                        <!-- Shipping Info -->
+                        <div class="shipping-info mb-4 p-3 bg-light rounded">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-truck text-success me-2"></i>
+                                <strong>FREE Standard Shipping</strong>
+                            </div>
+                            <small class="text-muted">Your order qualifies for free shipping! Estimated delivery: 3-5 business days.</small>
+                        </div>
+
+                        <!-- Checkout Buttons -->
+                        <div class="checkout-actions">
+                            <button class="btn btn-orange btn-lg w-100 mb-3" id="checkoutBtn">
+                                <i class="fas fa-lock me-2"></i>Proceed to Checkout
+                            </button>
+                            <div class="text-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-shield-alt me-1"></i>
+                                    Secure checkout with 256-bit SSL encryption
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Payment Methods -->
+                        <div class="payment-methods mt-4">
+                            <h6 class="fw-bold mb-3">We Accept:</h6>
+                            <div class="d-flex justify-content-center gap-2">
+                                <img src="https://via.placeholder.com/40x25" alt="Visa" class="payment-icon">
+                                <img src="https://via.placeholder.com/40x25" alt="Mastercard" class="payment-icon">
+                                <img src="https://via.placeholder.com/40x25" alt="PayPal" class="payment-icon">
+                                <img src="https://via.placeholder.com/40x25" alt="Apple Pay" class="payment-icon">
+                                <img src="https://via.placeholder.com/40x25" alt="Google Pay" class="payment-icon">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed -->
+    <section class="recently-viewed py-5 bg-light">
+        <div class="container">
+            <h3 class="fw-bold mb-4" data-aos="fade-up">Recently Viewed</h3>
+            <div class="row g-4">
+                <!-- Recently Viewed Product 1 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-card bg-white rounded shadow-sm h-100">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/300x200" alt="Product" class="img-fluid">
+                            <div class="product-actions">
+                                <button class="btn btn-white btn-sm wishlist-btn">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="btn btn-white btn-sm quick-view-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info p-3">
+                            <h6 class="product-title mb-2">Gaming Mouse Wireless</h6>
+                            <div class="product-rating mb-2">
+                                <div class="stars text-warning small">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="text-muted small ms-1">(156)</span>
+                            </div>
+                            <div class="product-price mb-3">
+                                <span class="current-price fw-bold text-orange">$29.99</span>
+                                <span class="original-price text-muted text-decoration-line-through ms-1">$39.99</span>
+                            </div>
+                            <button class="btn btn-orange btn-sm w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recently Viewed Product 2 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-card bg-white rounded shadow-sm h-100">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/300x200" alt="Product" class="img-fluid">
+                            <div class="product-actions">
+                                <button class="btn btn-white btn-sm wishlist-btn">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="btn btn-white btn-sm quick-view-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info p-3">
+                            <h6 class="product-title mb-2">Mechanical Keyboard RGB</h6>
+                            <div class="product-rating mb-2">
+                                <div class="stars text-warning small">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-muted small ms-1">(203)</span>
+                            </div>
+                            <div class="product-price mb-3">
+                                <span class="current-price fw-bold text-orange">$79.99</span>
+                            </div>
+                            <button class="btn btn-orange btn-sm w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recently Viewed Product 3 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-card bg-white rounded shadow-sm h-100">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/300x200" alt="Product" class="img-fluid">
+                            <div class="product-actions">
+                                <button class="btn btn-white btn-sm wishlist-btn">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="btn btn-white btn-sm quick-view-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info p-3">
+                            <h6 class="product-title mb-2">Monitor 27" 4K Ultra HD</h6>
+                            <div class="product-rating mb-2">
+                                <div class="stars text-warning small">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="text-muted small ms-1">(89)</span>
+                            </div>
+                            <div class="product-price mb-3">
+                                <span class="current-price fw-bold text-orange">$299.99</span>
+                                <span class="original-price text-muted text-decoration-line-through ms-1">$349.99</span>
+                            </div>
+                            <button class="btn btn-orange btn-sm w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recently Viewed Product 4 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="product-card bg-white rounded shadow-sm h-100">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/300x200" alt="Product" class="img-fluid">
+                            <div class="product-actions">
+                                <button class="btn btn-white btn-sm wishlist-btn">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="btn btn-white btn-sm quick-view-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info p-3">
+                            <h6 class="product-title mb-2">Webcam HD 1080p</h6>
+                            <div class="product-rating mb-2">
+                                <div class="stars text-warning small">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-muted small ms-1">(67)</span>
+                            </div>
+                            <div class="product-price mb-3">
+                                <span class="current-price fw-bold text-orange">$49.99</span>
+                            </div>
+                            <button class="btn btn-orange btn-sm w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+                    </h5>
+                    <p class="text-muted">Your premier online marketplace connecting buyers and sellers worldwide.</p>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Customer Service</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="help.html#returns">Returns</a></li>
+                        <li><a href="help.html#shipping">Shipping Info</a></li>
+                        <li><a href="help.html#faq">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact</h6>
+                    <div class="contact-info text-muted small">
+                        <p><i class="fas fa-envelope me-2"></i>support@bizzhuss.com</p>
+                        <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="small text-muted mb-0">&copy; 2024 Bizzhuss. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Empty Cart Modal -->
+    <div class="modal fade" id="emptyCartModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Clear Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <i class="fas fa-trash text-danger mb-3" style="font-size: 3rem;"></i>
+                        <p>Are you sure you want to remove all items from your cart?</p>
+                        <p class="text-muted small">This action cannot be undone.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmClearCart">Clear Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                easing: 'ease-in-out'
+            });
+
+            // Quantity controls
+            const quantityBtns = document.querySelectorAll('.quantity-btn');
+            quantityBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    const cartItem = this.closest('.cart-item');
+                    const quantityInput = cartItem.querySelector('.quantity-input');
+                    const priceElement = cartItem.querySelector('.current-price');
+                    const unitPrice = parseFloat(priceElement.getAttribute('data-price'));
+                    
+                    let currentValue = parseInt(quantityInput.value);
+                    
+                    if (action === 'increase' && currentValue < 10) {
+                        quantityInput.value = currentValue + 1;
+                    } else if (action === 'decrease' && currentValue > 1) {
+                        quantityInput.value = currentValue - 1;
+                    }
+                    
+                    // Update price for this item
+                    const newQuantity = parseInt(quantityInput.value);
+                    const newPrice = (unitPrice * newQuantity).toFixed(2);
+                    priceElement.textContent = `$${newPrice}`;
+                    
+                    // Update original price if exists
+                    const originalPriceElement = cartItem.querySelector('.original-price');
+                    if (originalPriceElement) {
+                        const originalUnitPrice = parseFloat(originalPriceElement.getAttribute('data-original'));
+                        const newOriginalPrice = (originalUnitPrice * newQuantity).toFixed(2);
+                        originalPriceElement.textContent = `$${newOriginalPrice}`;
+                    }
+                    
+                    updateOrderSummary();
+                    showAlert('success', 'Quantity updated!');
+                });
+            });
+
+            // Remove item functionality
+            const removeButtons = document.querySelectorAll('.remove-item');
+            removeButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const cartItem = this.closest('.cart-item');
+                    const productTitle = cartItem.querySelector('.product-title a').textContent;
+                    
+                    if (confirm(`Remove "${productTitle}" from your cart?`)) {
+                        cartItem.style.transition = 'all 0.3s ease';
+                        cartItem.style.transform = 'translateX(100%)';
+                        cartItem.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            cartItem.remove();
+                            updateOrderSummary();
+                            updateCartCount();
+                            showAlert('success', `"${productTitle}" removed from cart`);
+                        }, 300);
+                    }
+                });
+            });
+
+            // Move to wishlist functionality
+            const wishlistButtons = document.querySelectorAll('.move-to-wishlist');
+            wishlistButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const cartItem = this.closest('.cart-item');
+                    const productTitle = cartItem.querySelector('.product-title a').textContent;
+                    
+                    // Update wishlist count
+                    const wishlistCount = document.getElementById('wishlistCount');
+                    wishlistCount.textContent = parseInt(wishlistCount.textContent) + 1;
+                    
+                    // Remove from cart
+                    cartItem.style.transition = 'all 0.3s ease';
+                    cartItem.style.transform = 'translateX(-100%)';
+                    cartItem.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        cartItem.remove();
+                        updateOrderSummary();
+                        updateCartCount();
+                        showAlert('success', `"${productTitle}" moved to wishlist`);
+                    }, 300);
+                });
+            });
+
+            // Clear cart functionality
+            const clearCartBtn = document.getElementById('clearCartBtn');
+            const emptyCartModal = new bootstrap.Modal(document.getElementById('emptyCartModal'));
+            
+            clearCartBtn.addEventListener('click', function() {
+                emptyCartModal.show();
+            });
+            
+            document.getElementById('confirmClearCart').addEventListener('click', function() {
+                const cartItems = document.querySelectorAll('.cart-item');
+                cartItems.forEach(item => {
+                    item.style.transition = 'all 0.3s ease';
+                    item.style.transform = 'scale(0)';
+                    item.style.opacity = '0';
+                });
+                
+                setTimeout(() => {
+                    cartItems.forEach(item => item.remove());
+                    updateOrderSummary();
+                    updateCartCount();
+                    showEmptyCart();
+                    emptyCartModal.hide();
+                    showAlert('success', 'Cart cleared successfully');
+                }, 300);
+            });
+
+            // Promo code functionality
+            document.getElementById('applyPromoBtn').addEventListener('click', function() {
+                const promoCode = document.getElementById('promoCodeInput').value.trim();
+                
+                if (!promoCode) {
+                    showAlert('warning', 'Please enter a promo code');
+                    return;
+                }
+                
+                // Simulate promo code validation
+                const validCodes = {
+                    'SAVE10': { discount: 10, type: 'percentage' },
+                    'NEWUSER': { discount: 15, type: 'fixed' },
+                    'WELCOME20': { discount: 20, type: 'percentage' }
+                };
+                
+                if (validCodes[promoCode.toUpperCase()]) {
+                    const discount = validCodes[promoCode.toUpperCase()];
+                    applyDiscount(discount);
+                    showAlert('success', `Promo code "${promoCode}" applied successfully!`);
+                    document.getElementById('promoCodeInput').value = '';
+                } else {
+                    showAlert('error', 'Invalid promo code. Please try again.');
+                }
+            });
+
+            // Checkout functionality
+            document.getElementById('checkoutBtn').addEventListener('click', function() {
+                const cartItems = document.querySelectorAll('.cart-item');
+                if (cartItems.length === 0) {
+                    showAlert('warning', 'Your cart is empty!');
+                    return;
+                }
+                
+                showAlert('info', 'Redirecting to secure checkout...');
+                setTimeout(() => {
+                    window.location.href = 'checkout.html';
+                }, 1500);
+            });
+
+            // Helper functions
+            function updateOrderSummary() {
+                const cartItems = document.querySelectorAll('.cart-item');
+                let subtotal = 0;
+                let totalItems = 0;
+                
+                cartItems.forEach(item => {
+                    const priceElement = item.querySelector('.current-price');
+                    const quantityInput = item.querySelector('.quantity-input');
+                    const price = parseFloat(priceElement.textContent.replace('$', ''));
+                    const quantity = parseInt(quantityInput.value);
+                    
+                    subtotal += price;
+                    totalItems += quantity;
+                });
+                
+                const tax = subtotal * 0.08; // 8% tax
+                const discount = 20.00; // Fixed discount for demo
+                const shipping = subtotal > 50 ? 0 : 9.99;
+                const total = subtotal + tax + shipping - discount;
+                
+                // Update summary
+                document.getElementById('subtotalAmount').textContent = `$${subtotal.toFixed(2)}`;
+                document.getElementById('taxAmount').textContent = `$${tax.toFixed(2)}`;
+                document.getElementById('shippingAmount').textContent = shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+                document.getElementById('discountAmount').textContent = `-$${discount.toFixed(2)}`;
+                document.getElementById('totalAmount').textContent = `$${total.toFixed(2)}`;
+                document.getElementById('summaryItemCount').textContent = totalItems;
+            }
+            
+            function updateCartCount() {
+                const cartItems = document.querySelectorAll('.cart-item');
+                let totalItems = 0;
+                
+                cartItems.forEach(item => {
+                    const quantity = parseInt(item.querySelector('.quantity-input').value);
+                    totalItems += quantity;
+                });
+                
+                document.getElementById('cartCount').textContent = totalItems;
+                document.getElementById('cartItemCount').textContent = cartItems.length;
+            }
+            
+            function applyDiscount(discount) {
+                const currentDiscount = parseFloat(document.getElementById('discountAmount').textContent.replace('-$', ''));
+                let newDiscount = currentDiscount;
+                
+                if (discount.type === 'percentage') {
+                    const subtotal = parseFloat(document.getElementById('subtotalAmount').textContent.replace('$', ''));
+                    newDiscount = subtotal * (discount.discount / 100);
+                } else {
+                    newDiscount += discount.discount;
+                }
+                
+                document.getElementById('discountAmount').textContent = `-$${newDiscount.toFixed(2)}`;
+                updateOrderSummary();
+            }
+            
+            function showEmptyCart() {
+                const cartItemsContainer = document.querySelector('.cart-items');
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart text-center py-5">
+                        <i class="fas fa-shopping-cart text-muted mb-3" style="font-size: 4rem;"></i>
+                        <h3 class="text-muted">Your cart is empty</h3>
+                        <p class="text-muted">Add some products to your cart to see them here.</p>
+                        <a href="shop.html" class="btn btn-orange btn-lg">
+                            <i class="fas fa-shopping-bag me-2"></i>Start Shopping
+                        </a>
+                    </div>
+                `;
+            }
+
+            // Related product interactions
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.classList.contains('active')) {
+                        this.classList.remove('active', 'text-danger');
+                        showAlert('info', 'Removed from wishlist');
+                    } else {
+                        this.classList.add('active', 'text-danger');
+                        showAlert('success', 'Added to wishlist!');
+                    }
+                });
+            });
+
+            // Alert function
+            function showAlert(type, message) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+                alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+                alertDiv.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.remove();
+                    }
+                }, 5000);
+            }
+            
+            // Make showAlert global
+            window.showAlert = showAlert;
+
+            // Initialize order summary
+            updateOrderSummary();
+        });
+    </script>
+
+    <style>
+        .cart-item {
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+        
+        .cart-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .quantity-controls .input-group {
+            max-width: 120px;
+        }
+        
+        .price-info {
+            min-width: 100px;
+        }
+        
+        .item-actions .btn {
+            width: 35px;
+            height: 35px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .order-summary {
+            border: 1px solid #e9ecef;
+        }
+        
+        .promo-code .input-group {
+            margin-bottom: 0.5rem;
+        }
+        
+        .payment-icon {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+            background: white;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+        
+        .product-actions .btn {
+            margin-bottom: 0.25rem;
+            width: 35px;
+            height: 35px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .availability {
+            font-size: 0.8rem;
+        }
+        
+        .empty-cart {
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--primary-orange);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .cart-item .row > div {
+                margin-bottom: 1rem;
+            }
+            
+            .order-summary {
+                position: static !important;
+                margin-top: 2rem;
+            }
+            
+            .quantity-controls .input-group {
+                max-width: 100px;
+            }
+            
+            .item-actions {
+                display: flex;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-orange);
+        }
+    </style>
+</body>
+</html>

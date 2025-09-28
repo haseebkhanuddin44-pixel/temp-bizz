@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - Bizzhuss</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shop.html?category=fashion">Fashion</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=home">Home & Living</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=beauty">Beauty</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=sports">Sports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="shop.html">View All Categories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="help.html">Help Center</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Search Bar -->
+                <form class="d-flex mx-3 flex-grow-1" style="max-width: 400px;">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Search for help..." id="helpSearchInput">
+                        <button class="btn btn-orange" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- User Actions -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Sell Button -->
+                    <a href="vendor-register.html" class="btn btn-outline-orange btn-sm me-3 d-none d-lg-inline-block">
+                        <i class="fas fa-store me-1"></i>Sell on Bizzhuss
+                    </a>
+                    
+                    <!-- Action Icons -->
+                    <div class="action-icons d-flex align-items-center me-3">
+                        <!-- Wishlist -->
+                        <a href="wishlist.html" class="nav-icon position-relative me-3" title="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="icon-badge" id="wishlistCount">0</span>
+                        </a>
+                        
+                        <!-- Cart -->
+                        <a href="checkout.html" class="nav-icon position-relative me-3" title="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="icon-badge" id="cartCount">0</span>
+                        </a>
+                        
+                        <!-- Notifications -->
+                        <div class="dropdown me-3">
+                            <a href="#" class="nav-icon position-relative" data-bs-toggle="dropdown" title="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="icon-badge" id="notificationCount">3</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                                <h6 class="dropdown-header">Notifications</h6>
+                                <div class="dropdown-item-text">
+                                    <div class="d-flex align-items-start">
+                                        <div class="notification-icon bg-success me-2">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold small">Order Delivered</div>
+                                            <div class="text-muted small">Your order #12345 has been delivered</div>
+                                            <div class="text-muted small">2 hours ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="dropdown-divider">
+                                <a class="dropdown-item text-center small" href="#">View all notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline ms-2">Account</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li><h6 class="dropdown-header">Welcome!</h6></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt me-2"></i>Login</a></li>
+                            <li><a class="dropdown-item" href="register.html"><i class="fas fa-user-plus me-2"></i>Register</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="fas fa-heart me-2"></i>My Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item d-md-none" href="vendor-register.html"><i class="fas fa-store me-2"></i>Sell on Bizzhuss</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Help Center Hero -->
+    <section class="help-hero py-5 bg-gradient" style="background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));">
+        <div class="container text-center text-white">
+            <div data-aos="fade-up">
+                <h1 class="display-4 fw-bold mb-4">How can we help you?</h1>
+                <p class="lead mb-4">Find answers to common questions and get the support you need</p>
+                
+                <!-- Help Search -->
+                <div class="help-search-container mx-auto" style="max-width: 600px;">
+                    <div class="input-group input-group-lg">
+                        <input type="text" class="form-control" placeholder="Search for help articles, FAQs, policies..." id="mainHelpSearch">
+                        <button class="btn btn-white" type="button" id="helpSearchBtn">
+                            <i class="fas fa-search text-orange"></i>
+                        </button>
+                    </div>
+                    <div id="helpSearchSuggestions" class="help-suggestions mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Help Categories -->
+    <section class="help-categories py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <a href="#orders-section" class="help-category-card text-decoration-none">
+                        <div class="help-card text-center p-4">
+                            <div class="help-icon mb-3">
+                                <i class="fas fa-box text-orange fs-1"></i>
+                            </div>
+                            <h5 class="fw-bold">Orders & Shipping</h5>
+                            <p class="text-muted small">Track orders, shipping info, delivery</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <a href="#returns-section" class="help-category-card text-decoration-none">
+                        <div class="help-card text-center p-4">
+                            <div class="help-icon mb-3">
+                                <i class="fas fa-undo text-orange fs-1"></i>
+                            </div>
+                            <h5 class="fw-bold">Returns & Refunds</h5>
+                            <p class="text-muted small">Return policy, refund process</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <a href="#account-section" class="help-category-card text-decoration-none">
+                        <div class="help-card text-center p-4">
+                            <div class="help-icon mb-3">
+                                <i class="fas fa-user text-orange fs-1"></i>
+                            </div>
+                            <h5 class="fw-bold">Account & Security</h5>
+                            <p class="text-muted small">Login issues, account settings</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <a href="#seller-section" class="help-category-card text-decoration-none">
+                        <div class="help-card text-center p-4">
+                            <div class="help-icon mb-3">
+                                <i class="fas fa-store text-orange fs-1"></i>
+                            </div>
+                            <h5 class="fw-bold">Selling on Bizzhuss</h5>
+                            <p class="text-muted small">Vendor guidelines, seller support</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title fw-bold">Frequently Asked Questions</h2>
+                <p class="text-muted">Quick answers to the most common questions</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion" id="helpFAQ" data-aos="fade-up" data-aos-delay="200">
+                        <!-- Orders & Shipping FAQs -->
+                        <div class="faq-category mb-4" id="orders-section">
+                            <h4 class="text-orange mb-3"><i class="fas fa-box me-2"></i>Orders & Shipping</h4>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#order1">
+                                        How can I track my order?
+                                    </button>
+                                </h2>
+                                <div id="order1" class="accordion-collapse collapse show" data-bs-parent="#helpFAQ">
+                                    <div class="accordion-body">
+                                        You can track your order in several ways:
+                                        <ul class="mt-2">
+                                            <li>Login to your account and visit "My Orders" section</li>
+                                            <li>Use the tracking number sent via email</li>
+                                            <li>Contact customer support with your order number</li>
+                                        </ul>
+                                        You'll receive email notifications at each stage of your order's journey.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#order2">
+                                        What are the shipping costs and delivery times?
+                                    </button>
+                                </h2>
+                                <div id="order2" class="accordion-collapse collapse" data-bs-parent="#helpFAQ">
+                                    <div class="accordion-body">
+                                        <strong>Shipping Costs:</strong>
+                                        <ul>
+                                            <li>Standard Shipping: $5.99 (3-5 business days)</li>
+                                            <li>Express Shipping: $9.99 (1-2 business days)</li>
+                                            <li>Overnight Shipping: $19.99 (Next business day)</li>
+                                            <li>Free shipping on orders over $50</li>
+                                        </ul>
+                                        <strong>Delivery Times:</strong> Calculated from the time your order is processed and shipped.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#order3">
+                                        Can I change or cancel my order?
+                                    </button>
+                                </h2>
+                                <div id="order3" class="accordion-collapse collapse" data-bs-parent="#helpFAQ">
+                                    <div class="accordion-body">
+                                        Orders can be modified or cancelled within 1 hour of placement, provided they haven't been processed yet. After processing begins, changes are not possible. Contact our customer service immediately if you need to make changes.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Returns & Refunds FAQs -->
+                        <div class="faq-category mb-4" id="returns-section">
+                            <h4 class="text-orange mb-3"><i class="fas fa-undo me-2"></i>Returns & Refunds</h4>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#return1">
+                                        What is your return policy?
+                                    </button>
+                                </h2>
+                                <div id="return1" class="accordion-collapse collapse" data-bs-parent="#helpFAQ">
+                                    <div class="accordion-body">
+                                        <strong>30-Day Return Policy:</strong>
+                                        <ul>
+                                            <li>Items must be returned within 30 days of delivery</li>
+                                            <li>Products must be in original condition with tags attached</li>
+                                            <li>Original packaging and accessories must be included</li>
+                                            <li>Some items like personalized products are non-returnable</li>
+                                        </ul>
+                                        Return shipping is free for defective items or our errors.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#return2">
+                                        How do I start a return?
+                                    </button>
+                                </h2>
+                                <div id="return2" class="accordion-collapse collapse" data-bs-parent="#helpFAQ">
+                                    <div class="accordion-body">
+                                        <strong>Steps to return an item:</strong>
+                                        <ol>
+                                            <li>Login to your account and go to "My Orders"</li>
+                                            <li>Find your order and click "Return Item"</li>
+                                            <li>Select the item(s) and reason for return</li>
+                                            <li>Print the prepaid return label</li>
+                                            <li>Package the item and attach the label</li>
+                                            <li>Drop off at any authorized shipping location</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#return3">
+                                        When will I receive my refund?
+                                    </button>
+                                </h2>
+                                <div id="return3" class="accordion-collapse collapse" data-bs-parent="#helpFAQ">
+                                    <div class="accordion-body">
+                                        Refunds are processed within 3-5 business days after we receive your returned item. The refund will be credited to your original payment method. Credit card refunds may take 5-10 business days to appear on your statement.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Account & Security FAQs -->
+                        <div class="faq-category mb-4" id="account-section">
+                            <h4 class="text-orange mb-3"><i class="fas fa-user me-2"></i>Account & Security</h4>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#account1">
+                                        I forgot my password. How can I reset it?
+                                    </button>
+                                </h2>
+                                <div id="account1" class="accordion-collapse collapse" data-bs-parent="#helpFAQ">
+                                    <div class="accordion-body">
+                                        <ol>
+                                            <li>Go to the login page and click "Forgot Password"</li>
+                                            <li>Enter your email address</li>
+                                            <li>Check your email for a password reset link</li>
+                                            <li>Click the link and create a new password</li>
+                                        </ol>
+                                        If you don't receive the email, check your spam folder or contact support.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#account2">
+                                        How do I update my account information?
+                                    </button>
+                                </h2>
+                                <div id="account2" class="accordion-collapse collapse" data-bs-parent="#helpFAQ">
+                                    <div class="accordion-body">
+                                        Login to your account and go to "My Profile" to update:
+                                        <ul>
+                                            <li>Personal information (name, email, phone)</li>
+                                            <li>Shipping addresses</li>
+                                            <li>Payment methods</li>
+                                            <li>Communication preferences</li>
+                                        </ul>
+                                        Changes are saved automatically.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Selling FAQs -->
+                        <div class="faq-category mb-4" id="seller-section">
+                            <h4 class="text-orange mb-3"><i class="fas fa-store me-2"></i>Selling on Bizzhuss</h4>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#seller1">
+                                        How do I become a seller on Bizzhuss?
+                                    </button>
+                                </h2>
+                                <div id="seller1" class="accordion-collapse collapse" data-bs-parent="#helpFAQ">
+                                    <div class="accordion-body">
+                                        <strong>Steps to become a seller:</strong>
+                                        <ol>
+                                            <li>Click "Sell on Bizzhuss" in the navigation menu</li>
+                                            <li>Complete the vendor registration form</li>
+                                            <li>Provide business documentation</li>
+                                            <li>Wait for approval (3-5 business days)</li>
+                                            <li>Set up your seller profile</li>
+                                            <li>Start listing your products</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#seller2">
+                                        What are the selling fees?
+                                    </button>
+                                </h2>
+                                <div id="seller2" class="accordion-collapse collapse" data-bs-parent="#helpFAQ">
+                                    <div class="accordion-body">
+                                        <strong>Our fee structure:</strong>
+                                        <ul>
+                                            <li>No monthly subscription fees</li>
+                                            <li>Commission: 3-8% per sale (varies by category)</li>
+                                            <li>Payment processing: 2.9% + $0.30 per transaction</li>
+                                            <li>Optional promotional fees for featured listings</li>
+                                        </ul>
+                                        Fees are only charged when you make a sale.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policies Section -->
+    <section id="policies" class="policies-section py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title fw-bold">Policies & Guidelines</h2>
+                <p class="text-muted">Important information about our terms and policies</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="policy-card p-4 h-100">
+                        <div class="policy-icon mb-3">
+                            <i class="fas fa-shield-alt text-orange fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Privacy Policy</h5>
+                        <p class="text-muted small mb-3">Learn how we collect, use, and protect your personal information.</p>
+                        <a href="#privacy-modal" class="btn btn-outline-orange btn-sm" data-bs-toggle="modal">Read Policy</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="policy-card p-4 h-100">
+                        <div class="policy-icon mb-3">
+                            <i class="fas fa-file-contract text-orange fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Terms of Service</h5>
+                        <p class="text-muted small mb-3">Our terms and conditions for using the Bizzhuss platform.</p>
+                        <a href="#terms-modal" class="btn btn-outline-orange btn-sm" data-bs-toggle="modal">Read Terms</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="policy-card p-4 h-100">
+                        <div class="policy-icon mb-3">
+                            <i class="fas fa-cookie-bite text-orange fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Cookie Policy</h5>
+                        <p class="text-muted small mb-3">Information about how we use cookies to improve your experience.</p>
+                        <a href="#cookies-modal" class="btn btn-outline-orange btn-sm" data-bs-toggle="modal">Read Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Support Section -->
+    <section class="contact-support py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <h3 class="fw-bold mb-3">Still need help?</h3>
+                    <p class="text-muted mb-0">Can't find what you're looking for? Our customer support team is here to help you 24/7.</p>
+                </div>
+                <div class="col-lg-4 text-center" data-aos="fade-left">
+                    <div class="d-flex gap-3 justify-content-center mt-3 mt-lg-0">
+                        <a href="contact.html" class="btn btn-orange">
+                            <i class="fas fa-envelope me-2"></i>Contact Support
+                        </a>
+                        <a href="tel:+15551234567" class="btn btn-outline-orange">
+                            <i class="fas fa-phone me-2"></i>Call Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+                    </h5>
+                    <p class="text-muted">Your premier online marketplace connecting buyers and sellers worldwide. Quality products, trusted vendors, exceptional service.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-muted me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-muted me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-muted me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="help.html">Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Categories</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="shop.html?category=fashion">Fashion</a></li>
+                        <li><a href="shop.html?category=electronics">Electronics</a></li>
+                        <li><a href="shop.html?category=home">Home & Living</a></li>
+                        <li><a href="shop.html?category=beauty">Beauty</a></li>
+                        <li><a href="shop.html?category=sports">Sports</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Support</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="help.html#faq">FAQs</a></li>
+                        <li><a href="help.html#shipping">Shipping Info</a></li>
+                        <li><a href="help.html#returns">Returns</a></li>
+                        <li><a href="vendor-register.html">Become a Seller</a></li>
+                        <li><a href="help.html#policies">Policies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <div class="contact-info text-muted small">
+                        <p><i class="fas fa-envelope me-2"></i>support@bizzhuss.com</p>
+                        <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i>123 Business Street, City, State 12345</p>
+                    </div>
+                    <div class="payment-methods mt-3">
+                        <small class="text-muted">We Accept:</small><br>
+                        <i class="fab fa-cc-visa fs-4 me-2"></i>
+                        <i class="fab fa-cc-mastercard fs-4 me-2"></i>
+                        <i class="fab fa-cc-paypal fs-4 me-2"></i>
+                        <i class="fab fa-cc-stripe fs-4"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="small text-muted mb-0">&copy; 2024 Bizzhuss. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#privacy-modal" class="text-muted small me-3" data-bs-toggle="modal">Privacy Policy</a>
+                    <a href="#terms-modal" class="text-muted small me-3" data-bs-toggle="modal">Terms of Service</a>
+                    <a href="#cookies-modal" class="text-muted small" data-bs-toggle="modal">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Policy Modals -->
+    <!-- Privacy Policy Modal -->
+    <div class="modal fade" id="privacy-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Privacy Policy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Last updated: January 1, 2024</strong></p>
+                    <h6>Information We Collect</h6>
+                    <p>We collect information you provide directly to us, such as when you create an account, make a purchase, or contact us for support.</p>
+                    
+                    <h6>How We Use Your Information</h6>
+                    <ul>
+                        <li>Process transactions and manage your account</li>
+                        <li>Send you order confirmations and updates</li>
+                        <li>Provide customer support</li>
+                        <li>Improve our services and user experience</li>
+                    </ul>
+                    
+                    <h6>Data Protection</h6>
+                    <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div class="modal fade" id="terms-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Terms of Service</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Last updated: January 1, 2024</strong></p>
+                    <h6>Acceptance of Terms</h6>
+                    <p>By accessing and using Bizzhuss, you accept and agree to be bound by the terms and provision of this agreement.</p>
+                    
+                    <h6>User Accounts</h6>
+                    <ul>
+                        <li>You must provide accurate and complete information</li>
+                        <li>You are responsible for maintaining account security</li>
+                        <li>You must notify us of any unauthorized use</li>
+                    </ul>
+                    
+                    <h6>Prohibited Activities</h6>
+                    <p>Users are prohibited from engaging in fraudulent activities, violating intellectual property rights, or using the platform for illegal purposes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Policy Modal -->
+    <div class="modal fade" id="cookies-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cookie Policy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Last updated: January 1, 2024</strong></p>
+                    <h6>What Are Cookies</h6>
+                    <p>Cookies are small text files that are stored on your device when you visit our website. They help us provide you with a better experience.</p>
+                    
+                    <h6>Types of Cookies We Use</h6>
+                    <ul>
+                        <li><strong>Essential Cookies:</strong> Necessary for the website to function properly</li>
+                        <li><strong>Analytics Cookies:</strong> Help us understand how visitors use our site</li>
+                        <li><strong>Marketing Cookies:</strong> Used to deliver relevant advertisements</li>
+                    </ul>
+                    
+                    <h6>Managing Cookies</h6>
+                    <p>You can control and/or delete cookies as you wish through your browser settings. However, removing cookies may affect the functionality of our website.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="btn btn-orange scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+
+    <script>
+        // Help search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const helpTopics = [
+                { title: "Track my order", category: "Orders", anchor: "#order1" },
+                { title: "Return policy", category: "Returns", anchor: "#return1" },
+                { title: "Shipping costs", category: "Shipping", anchor: "#order2" },
+                { title: "Reset password", category: "Account", anchor: "#account1" },
+                { title: "Become a seller", category: "Selling", anchor: "#seller1" },
+                { title: "Refund process", category: "Returns", anchor: "#return2" },
+                { title: "Cancel order", category: "Orders", anchor: "#order3" },
+                { title: "Update profile", category: "Account", anchor: "#account2" },
+                { title: "Selling fees", category: "Selling", anchor: "#seller2" }
+            ];
+
+            const helpSearchInput = document.getElementById('mainHelpSearch');
+            const helpSearchBtn = document.getElementById('helpSearchBtn');
+            const suggestionsContainer = document.getElementById('helpSearchSuggestions');
+
+            function showSuggestions(query) {
+                if (query.length < 2) {
+                    suggestionsContainer.innerHTML = '';
+                    return;
+                }
+
+                const filteredTopics = helpTopics.filter(topic =>
+                    topic.title.toLowerCase().includes(query.toLowerCase()) ||
+                    topic.category.toLowerCase().includes(query.toLowerCase())
+                );
+
+                if (filteredTopics.length === 0) {
+                    suggestionsContainer.innerHTML = '';
+                    return;
+                }
+
+                const suggestionsHTML = filteredTopics.slice(0, 5).map(topic =>
+                    `<div class="help-suggestion p-2 bg-white rounded shadow-sm mb-1 cursor-pointer" data-anchor="${topic.anchor}">
+                        <small class="text-orange">${topic.category}</small>
+                        <div class="fw-bold small">${topic.title}</div>
+                    </div>`
+                ).join('');
+
+                suggestionsContainer.innerHTML = suggestionsHTML;
+
+                // Add click events to suggestions
+                suggestionsContainer.querySelectorAll('.help-suggestion').forEach(suggestion => {
+                    suggestion.addEventListener('click', function() {
+                        const anchor = this.dataset.anchor;
+                        document.querySelector(anchor).scrollIntoView({ behavior: 'smooth' });
+                        new bootstrap.Collapse(document.querySelector(anchor)).show();
+                        suggestionsContainer.innerHTML = '';
+                        helpSearchInput.value = '';
+                    });
+                });
+            }
+
+            helpSearchInput.addEventListener('input', function(e) {
+                showSuggestions(e.target.value);
+            });
+
+            helpSearchBtn.addEventListener('click', function() {
+                const query = helpSearchInput.value.trim();
+                if (query) {
+                    showSuggestions(query);
+                }
+            });
+
+            // Smooth scrolling for help category cards
+            document.querySelectorAll('.help-category-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetSection = document.querySelector(this.getAttribute('href'));
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <style>
+        .help-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            height: 100%;
+            border: 1px solid #e9ecef;
+        }
+        
+        .help-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--primary-orange);
+        }
+        
+        .help-category-card {
+            transition: var(--transition);
+        }
+        
+        .help-category-card:hover .help-card {
+            border-color: var(--primary-orange);
+        }
+        
+        .policy-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            border: 1px solid #e9ecef;
+        }
+        
+        .policy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .faq-category {
+            border-left: 4px solid var(--primary-orange);
+            padding-left: 1rem;
+        }
+        
+        .help-suggestions {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .help-suggestion {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .help-suggestion:hover {
+            background-color: var(--light-orange) !important;
+            border-color: var(--primary-orange);
+        }
+        
+        .help-search-container .form-control:focus {
+            border-color: var(--white);
+            box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: var(--light-orange);
+            color: var(--primary-orange);
+        }
+        
+        .accordion-button:focus {
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+        }
+    </style>
+</body>
+</html>

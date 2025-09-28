@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Bizzhuss</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shop.html?category=fashion">Fashion</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=home">Home & Living</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=beauty">Beauty</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=sports">Sports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="shop.html">View All Categories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html">Help Center</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Search Bar -->
+                <form class="d-flex mx-3 flex-grow-1" style="max-width: 400px;">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Search products...">
+                        <button class="btn btn-orange" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- User Actions -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Sell Button -->
+                    <a href="vendor-register.html" class="btn btn-outline-orange btn-sm me-3 d-none d-lg-inline-block">
+                        <i class="fas fa-store me-1"></i>Sell on Bizzhuss
+                    </a>
+                    
+                    <!-- Action Icons -->
+                    <div class="action-icons d-flex align-items-center me-3">
+                        <!-- Wishlist -->
+                        <a href="wishlist.html" class="nav-icon position-relative me-3" title="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="icon-badge" id="wishlistCount">3</span>
+                        </a>
+                        
+                        <!-- Cart -->
+                        <a href="cart.html" class="nav-icon position-relative me-3" title="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="icon-badge" id="cartCount">2</span>
+                        </a>
+                        
+                        <!-- Notifications -->
+                        <div class="dropdown me-3">
+                            <a href="#" class="nav-icon position-relative" data-bs-toggle="dropdown" title="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="icon-badge" id="notificationCount">1</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                                <h6 class="dropdown-header">Notifications</h6>
+                                <div class="dropdown-item-text">
+                                    <div class="d-flex align-items-start">
+                                        <div class="notification-icon bg-success me-2">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold small">Profile Updated</div>
+                                            <div class="text-muted small">Your profile information has been saved</div>
+                                            <div class="text-muted small">5 minutes ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="dropdown-divider">
+                                <a class="dropdown-item text-center small" href="#">View all notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline ms-2">John Doe</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li><h6 class="dropdown-header">Welcome, John!</h6></li>
+                            <li><a class="dropdown-item active" href="profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="fas fa-heart me-2"></i>My Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-3 mb-4">
+                    <div class="profile-sidebar bg-white rounded shadow-sm p-4" data-aos="fade-right">
+                        <!-- User Info -->
+                        <div class="user-info text-center mb-4">
+                            <div class="profile-avatar mb-3">
+                                <img src="https://via.placeholder.com/100x100" alt="Profile Picture" class="rounded-circle" id="profileImage">
+                                <button class="btn btn-sm btn-orange avatar-edit" id="editAvatar">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <h5 class="fw-bold mb-1" id="displayName">John Doe</h5>
+                            <p class="text-muted small" id="displayEmail">john.doe@email.com</p>
+                            <div class="badge bg-success">Verified Account</div>
+                        </div>
+
+                        <!-- Navigation Menu -->
+                        <div class="profile-nav">
+                            <a href="#personal-info" class="nav-item active" data-section="personal-info">
+                                <i class="fas fa-user me-2"></i>Personal Information
+                            </a>
+                            <a href="#addresses" class="nav-item" data-section="addresses">
+                                <i class="fas fa-map-marker-alt me-2"></i>Addresses
+                            </a>
+                            <a href="#payment-methods" class="nav-item" data-section="payment-methods">
+                                <i class="fas fa-credit-card me-2"></i>Payment Methods
+                            </a>
+                            <a href="#security" class="nav-item" data-section="security">
+                                <i class="fas fa-shield-alt me-2"></i>Security
+                            </a>
+                            <a href="#preferences" class="nav-item" data-section="preferences">
+                                <i class="fas fa-cog me-2"></i>Preferences
+                            </a>
+                            <a href="#order-history" class="nav-item" data-section="order-history">
+                                <i class="fas fa-history me-2"></i>Order History
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-lg-9">
+                    <!-- Personal Information Section -->
+                    <div class="profile-content active" id="personal-info" data-aos="fade-up">
+                        <div class="content-card bg-white rounded shadow-sm p-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h4 class="fw-bold text-orange">Personal Information</h4>
+                                <button class="btn btn-outline-orange btn-sm" id="editPersonalInfo">
+                                    <i class="fas fa-edit me-1"></i>Edit
+                                </button>
+                            </div>
+
+                            <form id="personalInfoForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" value="John" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" value="Doe" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email" value="john.doe@email.com" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone" value="+1 (555) 123-4567" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="dateOfBirth" value="1990-01-15" readonly>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="gender" class="form-label">Gender</label>
+                                        <select class="form-select" id="gender" disabled>
+                                            <option value="male" selected>Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3 d-none" id="personalInfoActions">
+                                    <button type="submit" class="btn btn-orange me-2">Save Changes</button>
+                                    <button type="button" class="btn btn-outline-secondary" id="cancelPersonalEdit">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Addresses Section -->
+                    <div class="profile-content" id="addresses" data-aos="fade-up">
+                        <div class="content-card bg-white rounded shadow-sm p-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h4 class="fw-bold text-orange">My Addresses</h4>
+                                <button class="btn btn-orange btn-sm" data-bs-toggle="modal" data-bs-target="#addAddressModal">
+                                    <i class="fas fa-plus me-1"></i>Add Address
+                                </button>
+                            </div>
+
+                            <div class="addresses-list">
+                                <!-- Default Address -->
+                                <div class="address-card border rounded p-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <h6 class="mb-0 me-2">Home</h6>
+                                                <span class="badge bg-orange">Default</span>
+                                            </div>
+                                            <p class="mb-1"><strong>John Doe</strong></p>
+                                            <p class="mb-1">123 Main Street, Apt 4B</p>
+                                            <p class="mb-1">New York, NY 10001</p>
+                                            <p class="mb-0 text-muted">+1 (555) 123-4567</p>
+                                        </div>
+                                        <div class="address-actions">
+                                            <button class="btn btn-sm btn-outline-orange me-1">Edit</button>
+                                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Work Address -->
+                                <div class="address-card border rounded p-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-2">Work</h6>
+                                            <p class="mb-1"><strong>John Doe</strong></p>
+                                            <p class="mb-1">456 Business Ave, Suite 200</p>
+                                            <p class="mb-1">New York, NY 10002</p>
+                                            <p class="mb-0 text-muted">+1 (555) 123-4567</p>
+                                        </div>
+                                        <div class="address-actions">
+                                            <button class="btn btn-sm btn-outline-orange me-1">Edit</button>
+                                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods Section -->
+                    <div class="profile-content" id="payment-methods" data-aos="fade-up">
+                        <div class="content-card bg-white rounded shadow-sm p-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h4 class="fw-bold text-orange">Payment Methods</h4>
+                                <button class="btn btn-orange btn-sm" data-bs-toggle="modal" data-bs-target="#addPaymentModal">
+                                    <i class="fas fa-plus me-1"></i>Add Card
+                                </button>
+                            </div>
+
+                            <div class="payment-methods-list">
+                                <!-- Credit Card -->
+                                <div class="payment-card border rounded p-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="payment-icon me-3">
+                                                <i class="fab fa-cc-visa fs-2 text-primary"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Visa ending in 1234</h6>
+                                                <p class="mb-0 text-muted small">Expires 12/25</p>
+                                                <span class="badge bg-orange">Default</span>
+                                            </div>
+                                        </div>
+                                        <div class="payment-actions">
+                                            <button class="btn btn-sm btn-outline-orange me-1">Edit</button>
+                                            <button class="btn btn-sm btn-outline-danger">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- PayPal -->
+                                <div class="payment-card border rounded p-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="payment-icon me-3">
+                                                <i class="fab fa-paypal fs-2" style="color: #0070ba;"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">PayPal</h6>
+                                                <p class="mb-0 text-muted small">john.doe@email.com</p>
+                                            </div>
+                                        </div>
+                                        <div class="payment-actions">
+                                            <button class="btn btn-sm btn-outline-danger">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Section -->
+                    <div class="profile-content" id="security" data-aos="fade-up">
+                        <div class="content-card bg-white rounded shadow-sm p-4 mb-4">
+                            <h4 class="fw-bold text-orange mb-4">Security Settings</h4>
+
+                            <!-- Change Password -->
+                            <div class="security-item border-bottom pb-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Password</h6>
+                                        <p class="mb-0 text-muted small">Last changed 3 months ago</p>
+                                    </div>
+                                    <button class="btn btn-outline-orange btn-sm" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                                        Change Password
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Two-Factor Authentication -->
+                            <div class="security-item border-bottom pb-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Two-Factor Authentication</h6>
+                                        <p class="mb-0 text-muted small">Add an extra layer of security to your account</p>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="twoFactorSwitch">
+                                        <label class="form-check-label" for="twoFactorSwitch">Enable</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Login Sessions -->
+                            <div class="security-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Active Sessions</h6>
+                                        <p class="mb-0 text-muted small">Manage your active login sessions</p>
+                                    </div>
+                                    <button class="btn btn-outline-orange btn-sm">View Sessions</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences Section -->
+                    <div class="profile-content" id="preferences" data-aos="fade-up">
+                        <div class="content-card bg-white rounded shadow-sm p-4 mb-4">
+                            <h4 class="fw-bold text-orange mb-4">Preferences</h4>
+
+                            <form id="preferencesForm">
+                                <!-- Notification Preferences -->
+                                <div class="preference-group mb-4">
+                                    <h6 class="mb-3">Email Notifications</h6>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="orderUpdates" checked>
+                                        <label class="form-check-label" for="orderUpdates">
+                                            Order updates and shipping notifications
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="promotions" checked>
+                                        <label class="form-check-label" for="promotions">
+                                            Promotional offers and deals
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="newsletter">
+                                        <label class="form-check-label" for="newsletter">
+                                            Weekly newsletter
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Language and Currency -->
+                                <div class="preference-group mb-4">
+                                    <h6 class="mb-3">Language & Currency</h6>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="language" class="form-label">Language</label>
+                                            <select class="form-select" id="language">
+                                                <option value="en" selected>English</option>
+                                                <option value="es">Español</option>
+                                                <option value="fr">Français</option>
+                                                <option value="de">Deutsch</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="currency" class="form-label">Currency</label>
+                                            <select class="form-select" id="currency">
+                                                <option value="usd" selected>USD ($)</option>
+                                                <option value="eur">EUR (€)</option>
+                                                <option value="gbp">GBP (£)</option>
+                                                <option value="cad">CAD ($)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Privacy Settings -->
+                                <div class="preference-group mb-4">
+                                    <h6 class="mb-3">Privacy</h6>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="profilePrivate">
+                                        <label class="form-check-label" for="profilePrivate">
+                                            Make my profile private
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="dataCollection" checked>
+                                        <label class="form-check-label" for="dataCollection">
+                                            Allow data collection for personalized experience
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-orange">Save Preferences</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Order History Section -->
+                    <div class="profile-content" id="order-history" data-aos="fade-up">
+                        <div class="content-card bg-white rounded shadow-sm p-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h4 class="fw-bold text-orange">Recent Orders</h4>
+                                <a href="orders.html" class="btn btn-outline-orange btn-sm">View All Orders</a>
+                            </div>
+
+                            <div class="orders-list">
+                                <!-- Recent Order -->
+                                <div class="order-item border rounded p-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <h6 class="mb-0 me-2">Order #BH-2024-001</h6>
+                                                <span class="badge bg-success">Delivered</span>
+                                            </div>
+                                            <p class="mb-1 text-muted small">Placed on January 15, 2024</p>
+                                            <p class="mb-1">2 items • Total: $89.98</p>
+                                        </div>
+                                        <div class="order-actions">
+                                            <button class="btn btn-sm btn-outline-orange">View Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Another Order -->
+                                <div class="order-item border rounded p-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <h6 class="mb-0 me-2">Order #BH-2024-002</h6>
+                                                <span class="badge bg-warning">Processing</span>
+                                            </div>
+                                            <p class="mb-1 text-muted small">Placed on January 20, 2024</p>
+                                            <p class="mb-1">1 item • Total: $45.99</p>
+                                        </div>
+                                        <div class="order-actions">
+                                            <button class="btn btn-sm btn-outline-orange">Track Order</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Address Modal -->
+    <div class="modal fade" id="addAddressModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Address</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addAddressForm">
+                        <div class="mb-3">
+                            <label for="addressLabel" class="form-label">Address Label</label>
+                            <input type="text" class="form-control" id="addressLabel" placeholder="e.g., Home, Work" required>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="addressFirstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="addressFirstName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="addressLastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="addressLastName" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addressLine1" class="form-label">Address Line 1</label>
+                            <input type="text" class="form-control" id="addressLine1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addressLine2" class="form-label">Address Line 2 (Optional)</label>
+                            <input type="text" class="form-control" id="addressLine2">
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="addressCity" class="form-label">City</label>
+                                <input type="text" class="form-control" id="addressCity" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="addressState" class="form-label">State</label>
+                                <input type="text" class="form-control" id="addressState" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="addressZip" class="form-label">ZIP Code</label>
+                                <input type="text" class="form-control" id="addressZip" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addressPhone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="addressPhone" required>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="setAsDefault">
+                            <label class="form-check-label" for="setAsDefault">
+                                Set as default address
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="addAddressForm" class="btn btn-orange">Add Address</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Payment Method Modal -->
+    <div class="modal fade" id="addPaymentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Payment Method</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addPaymentForm">
+                        <div class="mb-3">
+                            <label for="cardNumber" class="form-label">Card Number</label>
+                            <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="expiryDate" class="form-label">Expiry Date</label>
+                                <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cvv" class="form-label">CVV</label>
+                                <input type="text" class="form-control" id="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cardholderName" class="form-label">Cardholder Name</label>
+                            <input type="text" class="form-control" id="cardholderName" required>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="setAsDefaultPayment">
+                            <label class="form-check-label" for="setAsDefaultPayment">
+                                Set as default payment method
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="addPaymentForm" class="btn btn-orange">Add Card</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Change Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="changePasswordForm">
+                        <div class="mb-3">
+                            <label for="currentPassword" class="form-label">Current Password</label>
+                            <input type="password" class="form-control" id="currentPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="newPassword" required minlength="8">
+                            <div class="form-text">Password must be at least 8 characters long.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmNewPassword" class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" id="confirmNewPassword" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="changePasswordForm" class="btn btn-orange">Change Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+                    </h5>
+                    <p class="text-muted">Your premier online marketplace connecting buyers and sellers worldwide.</p>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Account</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="profile.html">My Profile</a></li>
+                        <li><a href="orders.html">My Orders</a></li>
+                        <li><a href="wishlist.html">My Wishlist</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Support</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="help.html#shipping">Shipping Info</a></li>
+                        <li><a href="help.html#returns">Returns</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact</h6>
+                    <div class="contact-info text-muted small">
+                        <p><i class="fas fa-envelope me-2"></i>support@bizzhuss.com</p>
+                        <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="small text-muted mb-0">&copy; 2024 Bizzhuss. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                easing: 'ease-in-out'
+            });
+
+            // Navigation functionality
+            const navItems = document.querySelectorAll('.profile-nav .nav-item');
+            const contentSections = document.querySelectorAll('.profile-content');
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all nav items
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Hide all content sections
+                    contentSections.forEach(section => section.classList.remove('active'));
+                    
+                    // Show target section
+                    const targetSection = this.getAttribute('data-section');
+                    document.getElementById(targetSection).classList.add('active');
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            // Personal info editing
+            const editPersonalInfoBtn = document.getElementById('editPersonalInfo');
+            const personalInfoForm = document.getElementById('personalInfoForm');
+            const personalInfoActions = document.getElementById('personalInfoActions');
+            const cancelPersonalEdit = document.getElementById('cancelPersonalEdit');
+
+            editPersonalInfoBtn.addEventListener('click', function() {
+                const inputs = personalInfoForm.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    input.removeAttribute('readonly');
+                    input.removeAttribute('disabled');
+                });
+                
+                this.style.display = 'none';
+                personalInfoActions.classList.remove('d-none');
+            });
+
+            cancelPersonalEdit.addEventListener('click', function() {
+                const inputs = personalInfoForm.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    input.setAttribute('readonly', 'readonly');
+                    input.setAttribute('disabled', 'disabled');
+                });
+                
+                editPersonalInfoBtn.style.display = 'inline-block';
+                personalInfoActions.classList.add('d-none');
+                
+                // Reset form values (in real app, would reload from server)
+                document.getElementById('firstName').value = 'John';
+                document.getElementById('lastName').value = 'Doe';
+                // ... reset other fields
+            });
+
+            // Personal info form submission
+            personalInfoForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simulate API call
+                showAlert('success', 'Personal information updated successfully!');
+                
+                // Make fields readonly again
+                const inputs = this.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    input.setAttribute('readonly', 'readonly');
+                    input.setAttribute('disabled', 'disabled');
+                });
+                
+                editPersonalInfoBtn.style.display = 'inline-block';
+                personalInfoActions.classList.add('d-none');
+                
+                // Update display name
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                document.getElementById('displayName').textContent = `${firstName} ${lastName}`;
+                document.querySelector('.user-dropdown .dropdown-header').textContent = `Welcome, ${firstName}!`;
+            });
+
+            // Preferences form submission
+            document.getElementById('preferencesForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showAlert('success', 'Preferences saved successfully!');
+            });
+
+            // Add address form
+            document.getElementById('addAddressForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showAlert('success', 'Address added successfully!');
+                const modal = bootstrap.Modal.getInstance(document.getElementById('addAddressModal'));
+                modal.hide();
+                this.reset();
+            });
+
+            // Add payment form
+            document.getElementById('addPaymentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showAlert('success', 'Payment method added successfully!');
+                const modal = bootstrap.Modal.getInstance(document.getElementById('addPaymentModal'));
+                modal.hide();
+                this.reset();
+            });
+
+            // Change password form
+            document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmNewPassword').value;
+                
+                if (newPassword !== confirmPassword) {
+                    showAlert('danger', 'New passwords do not match!');
+                    return;
+                }
+                
+                showAlert('success', 'Password changed successfully!');
+                const modal = bootstrap.Modal.getInstance(document.getElementById('changePasswordModal'));
+                modal.hide();
+                this.reset();
+            });
+
+            // Two-factor authentication toggle
+            document.getElementById('twoFactorSwitch').addEventListener('change', function() {
+                if (this.checked) {
+                    showAlert('info', 'Two-factor authentication setup will be implemented.');
+                } else {
+                    showAlert('info', 'Two-factor authentication disabled.');
+                }
+            });
+
+            // Profile avatar edit
+            document.getElementById('editAvatar').addEventListener('click', function() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+                
+                input.addEventListener('change', function(e) {
+                    if (e.target.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            document.getElementById('profileImage').src = e.target.result;
+                            showAlert('success', 'Profile picture updated successfully!');
+                        };
+                        reader.readAsDataURL(e.target.files[0]);
+                    }
+                });
+                
+                input.click();
+            });
+
+            // Alert function
+            function showAlert(type, message) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+                alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+                alertDiv.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.remove();
+                    }
+                }, 5000);
+            }
+
+            // Make showAlert global
+            window.showAlert = showAlert;
+        });
+    </script>
+
+    <style>
+        .profile-sidebar {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .profile-avatar {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .profile-avatar img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+        }
+        
+        .avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-nav .nav-item {
+            display: block;
+            padding: 12px 16px;
+            color: #6c757d;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-nav .nav-item:hover {
+            background-color: #f8f9fa;
+            color: var(--primary-orange);
+        }
+        
+        .profile-nav .nav-item.active {
+            background-color: var(--light-orange);
+            color: var(--primary-orange);
+            font-weight: 600;
+        }
+        
+        .profile-content {
+            display: none;
+        }
+        
+        .profile-content.active {
+            display: block;
+        }
+        
+        .content-card {
+            border: 1px solid #e9ecef;
+        }
+        
+        .address-card, .payment-card, .order-item {
+            transition: all 0.3s ease;
+        }
+        
+        .address-card:hover, .payment-card:hover, .order-item:hover {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .preference-group {
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .preference-group:last-child {
+            border-bottom: none;
+        }
+        
+        .security-item {
+            padding: 1rem 0;
+        }
+        
+        .payment-icon {
+            width: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .profile-sidebar {
+                position: static;
+                margin-bottom: 2rem;
+            }
+            
+            .profile-nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 0.5rem;
+                padding-bottom: 0.5rem;
+            }
+            
+            .profile-nav .nav-item {
+                white-space: nowrap;
+                margin-bottom: 0;
+                min-width: max-content;
+            }
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-orange);
+        }
+    </style>
+</body>
+</html>

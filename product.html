@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireless Bluetooth Headphones - Bizzhuss</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shop.html?category=fashion">Fashion</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=home">Home & Living</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=beauty">Beauty</a></li>
+                            <li><a class="dropdown-item" href="shop.html?category=sports">Sports</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="shop.html">View All Categories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html">Help Center</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Search Bar -->
+                <form class="d-flex mx-3 flex-grow-1" style="max-width: 400px;">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Search products...">
+                        <button class="btn btn-orange" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- User Actions -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Sell Button -->
+                    <a href="vendor-register.html" class="btn btn-outline-orange btn-sm me-3 d-none d-lg-inline-block">
+                        <i class="fas fa-store me-1"></i>Sell on Bizzhuss
+                    </a>
+                    
+                    <!-- Action Icons -->
+                    <div class="action-icons d-flex align-items-center me-3">
+                        <!-- Wishlist -->
+                        <a href="wishlist.html" class="nav-icon position-relative me-3" title="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="icon-badge" id="wishlistCount">5</span>
+                        </a>
+                        
+                        <!-- Cart -->
+                        <a href="cart.html" class="nav-icon position-relative me-3" title="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="icon-badge" id="cartCount">2</span>
+                        </a>
+                        
+                        <!-- Notifications -->
+                        <div class="dropdown me-3">
+                            <a href="#" class="nav-icon position-relative" data-bs-toggle="dropdown" title="Notifications">
+                                <i class="fas fa-bell"></i>
+                                <span class="icon-badge" id="notificationCount">1</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                                <h6 class="dropdown-header">Notifications</h6>
+                                <div class="dropdown-item-text">
+                                    <div class="d-flex align-items-start">
+                                        <div class="notification-icon bg-info me-2">
+                                            <i class="fas fa-tag"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold small">Flash Sale Alert</div>
+                                            <div class="text-muted small">20% off on electronics today!</div>
+                                            <div class="text-muted small">1 hour ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="dropdown-divider">
+                                <a class="dropdown-item text-center small" href="#">View all notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Profile -->
+                    <div class="dropdown">
+                        <button class="btn btn-user dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="d-none d-md-inline ms-2">John Doe</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end user-dropdown">
+                            <li><h6 class="dropdown-header">Welcome, John!</h6></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="orders.html"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="fas fa-heart me-2"></i>My Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="bg-light py-3">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="shop.html">Shop</a></li>
+                <li class="breadcrumb-item"><a href="shop.html?category=electronics">Electronics</a></li>
+                <li class="breadcrumb-item active">Wireless Bluetooth Headphones</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Product Images -->
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="product-gallery">
+                        <!-- Main Image -->
+                        <div class="main-image mb-3">
+                            <img src="https://via.placeholder.com/600x400" alt="Wireless Bluetooth Headphones" class="img-fluid rounded" id="mainProductImage">
+                            <div class="image-badges">
+                                <span class="badge bg-danger position-absolute top-0 start-0 m-3">-38% OFF</span>
+                                <span class="badge bg-success position-absolute top-0 end-0 m-3">In Stock</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Thumbnail Images -->
+                        <div class="thumbnail-images">
+                            <div class="row g-2">
+                                <div class="col-3">
+                                    <img src="https://via.placeholder.com/150x150" alt="Product Image 1" class="img-fluid rounded thumbnail-img active" data-main="https://via.placeholder.com/600x400">
+                                </div>
+                                <div class="col-3">
+                                    <img src="https://via.placeholder.com/150x150" alt="Product Image 2" class="img-fluid rounded thumbnail-img" data-main="https://via.placeholder.com/600x400">
+                                </div>
+                                <div class="col-3">
+                                    <img src="https://via.placeholder.com/150x150" alt="Product Image 3" class="img-fluid rounded thumbnail-img" data-main="https://via.placeholder.com/600x400">
+                                </div>
+                                <div class="col-3">
+                                    <img src="https://via.placeholder.com/150x150" alt="Product Image 4" class="img-fluid rounded thumbnail-img" data-main="https://via.placeholder.com/600x400">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Information -->
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="product-info">
+                        <!-- Product Title and Rating -->
+                        <div class="product-header mb-3">
+                            <h1 class="product-title fw-bold mb-2">Premium Wireless Bluetooth Headphones</h1>
+                            <div class="product-rating d-flex align-items-center mb-3">
+                                <div class="stars text-warning me-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="rating-text me-3">4.2 (128 reviews)</span>
+                                <a href="#reviews" class="text-decoration-none text-orange">See all reviews</a>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="product-price mb-4">
+                            <div class="price-container">
+                                <span class="current-price h2 fw-bold text-orange me-3">$49.99</span>
+                                <span class="original-price h5 text-muted text-decoration-line-through me-3">$79.99</span>
+                                <span class="discount-badge badge bg-danger h6">Save 38%</span>
+                            </div>
+                            <div class="price-details mt-2">
+                                <small class="text-muted">Inclusive of all taxes • Free shipping on orders over $50</small>
+                            </div>
+                        </div>
+
+                        <!-- Product Variants -->
+                        <div class="product-variants mb-4">
+                            <div class="variant-group mb-3">
+                                <label class="form-label fw-bold">Color:</label>
+                                <div class="color-options d-flex gap-2">
+                                    <button class="color-option active" data-color="black" style="background-color: #000;" title="Black"></button>
+                                    <button class="color-option" data-color="white" style="background-color: #fff;" title="White"></button>
+                                    <button class="color-option" data-color="blue" style="background-color: #007bff;" title="Blue"></button>
+                                    <button class="color-option" data-color="red" style="background-color: #dc3545;" title="Red"></button>
+                                </div>
+                                <div class="selected-color mt-1">
+                                    <small class="text-muted">Selected: <span id="selectedColor">Black</span></small>
+                                </div>
+                            </div>
+
+                            <div class="variant-group mb-3">
+                                <label for="sizeSelect" class="form-label fw-bold">Size:</label>
+                                <select class="form-select" id="sizeSelect" style="max-width: 200px;">
+                                    <option value="onesize" selected>One Size</option>
+                                    <option value="small">Small</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="large">Large</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Quantity and Actions -->
+                        <div class="product-actions mb-4">
+                            <div class="quantity-selector mb-3">
+                                <label class="form-label fw-bold">Quantity:</label>
+                                <div class="quantity-controls d-flex align-items-center">
+                                    <button type="button" class="btn btn-outline-secondary quantity-btn" data-action="decrease">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="form-control quantity-input mx-2" value="1" min="1" max="10" style="width: 80px; text-align: center;">
+                                    <button type="button" class="btn btn-outline-secondary quantity-btn" data-action="increase">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                <small class="text-success">✓ 15 items left in stock</small>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="action-buttons">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <button class="btn btn-orange btn-lg w-100" id="addToCartBtn">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <button class="btn btn-outline-orange btn-lg w-100" id="buyNowBtn">
+                                            <i class="fas fa-bolt me-2"></i>Buy Now
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mt-2">
+                                    <div class="col-6">
+                                        <button class="btn btn-outline-secondary w-100" id="addToWishlistBtn">
+                                            <i class="fas fa-heart me-2"></i>Add to Wishlist
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn btn-outline-secondary w-100" id="shareBtn">
+                                            <i class="fas fa-share me-2"></i>Share
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Key Features -->
+                        <div class="key-features mb-4">
+                            <h6 class="fw-bold mb-3">Key Features:</h6>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check text-success me-2"></i>40+ Hours Battery Life</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Active Noise Cancellation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Bluetooth 5.0 Technology</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Quick Charge (15 min = 3 hrs)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Built-in Microphone</li>
+                            </ul>
+                        </div>
+
+                        <!-- Delivery Info -->
+                        <div class="delivery-info bg-light p-3 rounded">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="delivery-option">
+                                        <i class="fas fa-truck text-orange me-2"></i>
+                                        <strong>Free Delivery</strong>
+                                        <div class="text-muted small">Delivered by Tomorrow</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="delivery-option">
+                                        <i class="fas fa-undo text-orange me-2"></i>
+                                        <strong>Easy Returns</strong>
+                                        <div class="text-muted small">30-day return policy</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Seller Information -->
+                        <div class="seller-info mt-4 p-3 border rounded">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="seller-details">
+                                    <h6 class="mb-1">Sold by: <a href="#" class="text-orange text-decoration-none">TechWorld Store</a></h6>
+                                    <div class="seller-rating">
+                                        <span class="badge bg-success me-2">4.7★</span>
+                                        <small class="text-muted">92% positive ratings (1,234 reviews)</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-secondary btn-sm">View Store</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Tabs -->
+    <section class="product-tabs py-5 bg-light">
+        <div class="container">
+            <ul class="nav nav-tabs nav-justified mb-4" data-aos="fade-up">
+                <li class="nav-item">
+                    <a class="nav-link active" data-bs-toggle="tab" href="#description">Description</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#specifications">Specifications</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#reviews">Reviews (128)</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#shipping">Shipping & Returns</a>
+                </li>
+            </ul>
+
+            <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
+                <!-- Description Tab -->
+                <div class="tab-pane fade show active" id="description">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <h5 class="fw-bold mb-3">Product Description</h5>
+                        <p>Experience premium audio quality with our Wireless Bluetooth Headphones. Engineered for comfort and superior sound performance, these headphones deliver an immersive listening experience whether you're commuting, working out, or relaxing at home.</p>
+                        
+                        <h6 class="fw-bold mt-4 mb-2">Features:</h6>
+                        <ul>
+                            <li><strong>Superior Sound Quality:</strong> High-definition audio drivers deliver crystal-clear sound with deep bass and crisp highs.</li>
+                            <li><strong>Active Noise Cancellation:</strong> Advanced ANC technology blocks out unwanted background noise for an undisturbed listening experience.</li>
+                            <li><strong>Long Battery Life:</strong> Enjoy up to 40+ hours of continuous playback on a single charge.</li>
+                            <li><strong>Comfortable Design:</strong> Soft, cushioned ear pads and adjustable headband ensure all-day comfort.</li>
+                            <li><strong>Quick Charge:</strong> Get 3 hours of playback with just 15 minutes of charging.</li>
+                            <li><strong>Built-in Controls:</strong> Easy-to-use controls for music, calls, and voice assistants.</li>
+                        </ul>
+
+                        <h6 class="fw-bold mt-4 mb-2">What's in the Box:</h6>
+                        <ul>
+                            <li>Wireless Bluetooth Headphones</li>
+                            <li>USB-C Charging Cable</li>
+                            <li>3.5mm Audio Cable</li>
+                            <li>Carrying Case</li>
+                            <li>User Manual</li>
+                            <li>Warranty Card</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Specifications Tab -->
+                <div class="tab-pane fade" id="specifications">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <h5 class="fw-bold mb-4">Technical Specifications</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-striped">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Brand</strong></td>
+                                            <td>AudioTech Pro</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Model</strong></td>
+                                            <td>ATP-WH1000XM5</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Type</strong></td>
+                                            <td>Over-Ear Wireless</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Connectivity</strong></td>
+                                            <td>Bluetooth 5.0, 3.5mm Jack</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Battery Life</strong></td>
+                                            <td>40+ Hours</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Charging Time</strong></td>
+                                            <td>3 Hours (Full), 15 Min (Quick)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-striped">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Driver Size</strong></td>
+                                            <td>40mm Dynamic</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Frequency Response</strong></td>
+                                            <td>4Hz - 40kHz</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Weight</strong></td>
+                                            <td>250g</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Microphone</strong></td>
+                                            <td>Built-in with CVC 8.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Noise Cancellation</strong></td>
+                                            <td>Active (ANC)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Warranty</strong></td>
+                                            <td>2 Years International</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="tab-pane fade" id="reviews">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <div class="reviews-summary mb-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-4 text-center">
+                                    <div class="overall-rating">
+                                        <h2 class="text-orange fw-bold mb-1">4.2</h2>
+                                        <div class="stars text-warning mb-2">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <p class="text-muted">Based on 128 reviews</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="rating-breakdown">
+                                        <div class="rating-row d-flex align-items-center mb-2">
+                                            <span class="rating-label">5★</span>
+                                            <div class="progress flex-grow-1 mx-3">
+                                                <div class="progress-bar bg-success" style="width: 45%"></div>
+                                            </div>
+                                            <span class="rating-count">58</span>
+                                        </div>
+                                        <div class="rating-row d-flex align-items-center mb-2">
+                                            <span class="rating-label">4★</span>
+                                            <div class="progress flex-grow-1 mx-3">
+                                                <div class="progress-bar bg-info" style="width: 35%"></div>
+                                            </div>
+                                            <span class="rating-count">45</span>
+                                        </div>
+                                        <div class="rating-row d-flex align-items-center mb-2">
+                                            <span class="rating-label">3★</span>
+                                            <div class="progress flex-grow-1 mx-3">
+                                                <div class="progress-bar bg-warning" style="width: 15%"></div>
+                                            </div>
+                                            <span class="rating-count">19</span>
+                                        </div>
+                                        <div class="rating-row d-flex align-items-center mb-2">
+                                            <span class="rating-label">2★</span>
+                                            <div class="progress flex-grow-1 mx-3">
+                                                <div class="progress-bar bg-orange" style="width: 3%"></div>
+                                            </div>
+                                            <span class="rating-count">4</span>
+                                        </div>
+                                        <div class="rating-row d-flex align-items-center">
+                                            <span class="rating-label">1★</span>
+                                            <div class="progress flex-grow-1 mx-3">
+                                                <div class="progress-bar bg-danger" style="width: 2%"></div>
+                                            </div>
+                                            <span class="rating-count">2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Individual Reviews -->
+                        <div class="reviews-list">
+                            <div class="review-item border-bottom pb-4 mb-4">
+                                <div class="review-header d-flex justify-content-between align-items-start mb-3">
+                                    <div class="reviewer-info">
+                                        <h6 class="mb-1">John Smith</h6>
+                                        <div class="stars text-warning small">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">January 15, 2024</small>
+                                </div>
+                                <p class="review-text">Excellent sound quality and battery life! The noise cancellation works really well during flights. Very comfortable for long listening sessions.</p>
+                                <div class="review-helpful">
+                                    <small class="text-muted">Was this helpful? 
+                                        <button class="btn btn-sm btn-outline-secondary">👍 12</button>
+                                        <button class="btn btn-sm btn-outline-secondary">👎 1</button>
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="review-item border-bottom pb-4 mb-4">
+                                <div class="review-header d-flex justify-content-between align-items-start mb-3">
+                                    <div class="reviewer-info">
+                                        <h6 class="mb-1">Sarah Johnson</h6>
+                                        <div class="stars text-warning small">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">January 10, 2024</small>
+                                </div>
+                                <p class="review-text">Good headphones overall. The sound is clear and bass is decent. Only complaint is they can get a bit warm during extended use.</p>
+                                <div class="review-helpful">
+                                    <small class="text-muted">Was this helpful? 
+                                        <button class="btn btn-sm btn-outline-secondary">👍 8</button>
+                                        <button class="btn btn-sm btn-outline-secondary">👎 0</button>
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <button class="btn btn-outline-orange">Load More Reviews</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping & Returns Tab -->
+                <div class="tab-pane fade" id="shipping">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="fw-bold mb-3">Shipping Information</h5>
+                                <div class="shipping-info">
+                                    <div class="shipping-option mb-3">
+                                        <h6 class="fw-bold">Free Standard Shipping</h6>
+                                        <p class="text-muted mb-1">3-5 business days</p>
+                                        <p class="small">Free on orders over $50</p>
+                                    </div>
+                                    <div class="shipping-option mb-3">
+                                        <h6 class="fw-bold">Express Shipping - $9.99</h6>
+                                        <p class="text-muted mb-1">1-2 business days</p>
+                                        <p class="small">Order by 2 PM for next-day delivery</p>
+                                    </div>
+                                    <div class="shipping-option mb-3">
+                                        <h6 class="fw-bold">Overnight Shipping - $19.99</h6>
+                                        <p class="text-muted mb-1">Next business day</p>
+                                        <p class="small">Order by 12 PM (Mon-Thu)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="fw-bold mb-3">Returns & Exchanges</h5>
+                                <div class="returns-info">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>30-day return window</li>
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Free return shipping</li>
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Original packaging required</li>
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Full refund or exchange</li>
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Easy online returns</li>
+                                    </ul>
+                                    <p class="small text-muted mt-3">Items must be in original condition with all accessories and packaging. Some restrictions apply for personalized items.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products py-5">
+        <div class="container">
+            <h3 class="fw-bold text-center mb-5" data-aos="fade-up">You May Also Like</h3>
+            <div class="row g-4">
+                <!-- Related Product 1 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-card bg-white rounded shadow-sm h-100">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/300x200" alt="Gaming Headset" class="img-fluid">
+                            <div class="product-actions">
+                                <button class="btn btn-white btn-sm wishlist-btn">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="btn btn-white btn-sm quick-view-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info p-3">
+                            <h6 class="product-title mb-2">Gaming Headset Pro</h6>
+                            <div class="product-rating mb-2">
+                                <div class="stars text-warning small">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="text-muted small ms-1">(64)</span>
+                            </div>
+                            <div class="product-price mb-3">
+                                <span class="current-price fw-bold text-orange">$89.99</span>
+                                <span class="original-price text-muted text-decoration-line-through ms-1">$129.99</span>
+                            </div>
+                            <button class="btn btn-orange btn-sm w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Product 2 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-card bg-white rounded shadow-sm h-100">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/300x200" alt="Bluetooth Speaker" class="img-fluid">
+                            <div class="product-actions">
+                                <button class="btn btn-white btn-sm wishlist-btn">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="btn btn-white btn-sm quick-view-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info p-3">
+                            <h6 class="product-title mb-2">Portable Bluetooth Speaker</h6>
+                            <div class="product-rating mb-2">
+                                <div class="stars text-warning small">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-muted small ms-1">(156)</span>
+                            </div>
+                            <div class="product-price mb-3">
+                                <span class="current-price fw-bold text-orange">$59.99</span>
+                            </div>
+                            <button class="btn btn-orange btn-sm w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Product 3 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-card bg-white rounded shadow-sm h-100">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/300x200" alt="Earbuds" class="img-fluid">
+                            <div class="product-actions">
+                                <button class="btn btn-white btn-sm wishlist-btn">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="btn btn-white btn-sm quick-view-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info p-3">
+                            <h6 class="product-title mb-2">True Wireless Earbuds</h6>
+                            <div class="product-rating mb-2">
+                                <div class="stars text-warning small">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="text-muted small ms-1">(89)</span>
+                            </div>
+                            <div class="product-price mb-3">
+                                <span class="current-price fw-bold text-orange">$39.99</span>
+                                <span class="original-price text-muted text-decoration-line-through ms-1">$59.99</span>
+                            </div>
+                            <button class="btn btn-orange btn-sm w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Product 4 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="product-card bg-white rounded shadow-sm h-100">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/300x200" alt="Audio Cable" class="img-fluid">
+                            <div class="product-actions">
+                                <button class="btn btn-white btn-sm wishlist-btn">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="btn btn-white btn-sm quick-view-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info p-3">
+                            <h6 class="product-title mb-2">Premium Audio Cable</h6>
+                            <div class="product-rating mb-2">
+                                <div class="stars text-warning small">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-muted small ms-1">(23)</span>
+                            </div>
+                            <div class="product-price mb-3">
+                                <span class="current-price fw-bold text-orange">$19.99</span>
+                            </div>
+                            <button class="btn btn-orange btn-sm w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <span class="text-primary">Bizz</span><span class="text-orange">huss</span>
+                    </h5>
+                    <p class="text-muted">Your premier online marketplace connecting buyers and sellers worldwide.</p>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Customer Service</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="help.html#returns">Returns</a></li>
+                        <li><a href="help.html#shipping">Shipping Info</a></li>
+                        <li><a href="help.html#faq">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact</h6>
+                    <div class="contact-info text-muted small">
+                        <p><i class="fas fa-envelope me-2"></i>support@bizzhuss.com</p>
+                        <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="small text-muted mb-0">&copy; 2024 Bizzhuss. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                easing: 'ease-in-out'
+            });
+
+            // Image gallery functionality
+            const thumbnails = document.querySelectorAll('.thumbnail-img');
+            const mainImage = document.getElementById('mainProductImage');
+
+            thumbnails.forEach(thumb => {
+                thumb.addEventListener('click', function() {
+                    // Remove active class from all thumbnails
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked thumbnail
+                    this.classList.add('active');
+                    // Update main image
+                    mainImage.src = this.getAttribute('data-main');
+                });
+            });
+
+            // Color option selection
+            const colorOptions = document.querySelectorAll('.color-option');
+            const selectedColorSpan = document.getElementById('selectedColor');
+
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all color options
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    // Update selected color text
+                    const colorName = this.getAttribute('data-color');
+                    selectedColorSpan.textContent = colorName.charAt(0).toUpperCase() + colorName.slice(1);
+                });
+            });
+
+            // Quantity controls
+            const quantityInput = document.querySelector('.quantity-input');
+            const quantityBtns = document.querySelectorAll('.quantity-btn');
+
+            quantityBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const action = this.getAttribute('data-action');
+                    let currentValue = parseInt(quantityInput.value);
+                    
+                    if (action === 'increase' && currentValue < 10) {
+                        quantityInput.value = currentValue + 1;
+                    } else if (action === 'decrease' && currentValue > 1) {
+                        quantityInput.value = currentValue - 1;
+                    }
+                });
+            });
+
+            // Add to cart functionality
+            document.getElementById('addToCartBtn').addEventListener('click', function() {
+                const quantity = document.querySelector('.quantity-input').value;
+                const color = document.querySelector('.color-option.active').getAttribute('data-color');
+                const size = document.getElementById('sizeSelect').value;
+                
+                // Update button state
+                this.innerHTML = '<i class="fas fa-check me-2"></i>Added to Cart';
+                this.classList.remove('btn-orange');
+                this.classList.add('btn-success');
+                
+                // Update cart count
+                const cartCount = document.getElementById('cartCount');
+                cartCount.textContent = parseInt(cartCount.textContent) + parseInt(quantity);
+                
+                // Show success message
+                showAlert('success', `${quantity} item(s) added to cart!`);
+                
+                // Reset button after 3 seconds
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-shopping-cart me-2"></i>Add to Cart';
+                    this.classList.remove('btn-success');
+                    this.classList.add('btn-orange');
+                }, 3000);
+            });
+
+            // Buy now functionality
+            document.getElementById('buyNowBtn').addEventListener('click', function() {
+                showAlert('info', 'Redirecting to checkout...');
+                setTimeout(() => {
+                    window.location.href = 'checkout.html';
+                }, 1500);
+            });
+
+            // Add to wishlist functionality
+            document.getElementById('addToWishlistBtn').addEventListener('click', function() {
+                if (this.classList.contains('added')) {
+                    this.innerHTML = '<i class="fas fa-heart me-2"></i>Add to Wishlist';
+                    this.classList.remove('added', 'btn-success');
+                    this.classList.add('btn-outline-secondary');
+                    showAlert('info', 'Removed from wishlist');
+                    
+                    // Update wishlist count
+                    const wishlistCount = document.getElementById('wishlistCount');
+                    wishlistCount.textContent = parseInt(wishlistCount.textContent) - 1;
+                } else {
+                    this.innerHTML = '<i class="fas fa-heart me-2"></i>Added to Wishlist';
+                    this.classList.remove('btn-outline-secondary');
+                    this.classList.add('btn-success', 'added');
+                    showAlert('success', 'Added to wishlist!');
+                    
+                    // Update wishlist count
+                    const wishlistCount = document.getElementById('wishlistCount');
+                    wishlistCount.textContent = parseInt(wishlistCount.textContent) + 1;
+                }
+            });
+
+            // Share functionality
+            document.getElementById('shareBtn').addEventListener('click', function() {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Premium Wireless Bluetooth Headphones',
+                        text: 'Check out these amazing headphones!',
+                        url: window.location.href
+                    });
+                } else {
+                    // Fallback: copy to clipboard
+                    navigator.clipboard.writeText(window.location.href);
+                    showAlert('success', 'Product link copied to clipboard!');
+                }
+            });
+
+            // Related product interactions
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.classList.contains('active')) {
+                        this.classList.remove('active', 'text-danger');
+                        showAlert('info', 'Removed from wishlist');
+                    } else {
+                        this.classList.add('active', 'text-danger');
+                        showAlert('success', 'Added to wishlist!');
+                    }
+                });
+            });
+
+            // Alert function
+            function showAlert(type, message) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+                alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+                alertDiv.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.remove();
+                    }
+                }, 5000);
+            }
+
+            // Make showAlert global
+            window.showAlert = showAlert;
+        });
+    </script>
+
+    <style>
+        .product-gallery {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .main-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .main-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .image-badges .badge {
+            font-size: 0.8rem;
+        }
+        
+        .thumbnail-img {
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .thumbnail-img:hover,
+        .thumbnail-img.active {
+            border-color: var(--primary-orange);
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .color-option.active,
+        .color-option:hover {
+            border-color: var(--primary-orange);
+            transform: scale(1.1);
+        }
+        
+        .color-option[data-color="white"] {
+            border-color: #ccc;
+        }
+        
+        .quantity-controls {
+            max-width: 200px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.25rem 0;
+        }
+        
+        .delivery-option {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .delivery-option i {
+            margin-top: 2px;
+        }
+        
+        .seller-info {
+            background-color: #f8f9fa;
+        }
+        
+        .nav-tabs .nav-link {
+            color: #6c757d;
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary-orange);
+            border-bottom-color: var(--primary-orange);
+            background-color: transparent;
+        }
+        
+        .rating-breakdown .rating-label {
+            width: 30px;
+            font-size: 0.875rem;
+        }
+        
+        .rating-breakdown .rating-count {
+            width: 30px;
+            font-size: 0.875rem;
+            text-align: right;
+        }
+        
+        .review-item {
+            transition: all 0.3s ease;
+        }
+        
+        .review-item:hover {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem !important;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+        
+        .product-actions .btn {
+            margin-bottom: 0.25rem;
+            width: 35px;
+            height: 35px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--primary-orange);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .product-gallery {
+                position: static;
+                margin-bottom: 2rem;
+            }
+            
+            .main-image img {
+                height: 300px;
+            }
+            
+            .action-buttons .row {
+                gap: 0.5rem;
+            }
+            
+            .quantity-controls {
+                max-width: none;
+            }
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-orange);
+        }
+    </style>
+</body>
+</html>
